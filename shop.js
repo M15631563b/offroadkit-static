@@ -22,9 +22,6 @@
     { id: 'grille', stock: null, code: '4', name: 'جلوپنجره اسپرت آفرودی', price: 33000000, groups: ['pickup', 'station', 'other'],
       page: '/products/custom-body-kit.html',
       desc: 'جلوپنجرهٔ اسپرت با طراحی اختصاصی آفرودکیت.' },
-    { id: 'rear', stock: null, code: '5', name: 'سپر عقب خودروهای دوکابین', price: 24000000, groups: ['pickup'],
-      page: '/cart.html',
-      desc: 'سپر عقب مخصوص خودروهای دوکابین.' },
     { id: 'kit', stock: null, code: '6', name: 'کیت کامل بدنه با نصب و رنگ', price: 400000000, groups: ['pickup', 'station', 'other'],
       page: '/products/custom-body-kit.html',
       desc: 'شامل کل دماغهٔ جلو و عقب خودرو با رنگ کامل و نصب. برای تمام خودروها همین مبلغ و همین محصول (کد ۶).' },
@@ -53,7 +50,7 @@
 
   // ===== سبد خرید =====
   function load() {
-    try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; }
+    try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(c)) return []; var ok = c.filter(function (x) { return find(x.id); }); if (ok.length !== c.length) { try { localStorage.setItem(KEY, JSON.stringify(ok)); } catch (e) {} } return ok; } catch (e) { return []; }
   }
   function save(cart) {
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
@@ -88,29 +85,29 @@
     if (styled) return; styled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.okb-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:14px 0;direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;color:#1a252f;font-size:15px;line-height:1.8;text-align:right}' +
+      '.okb-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:14px 0;direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;color:#1a252f;font-size:17px;line-height:1.9;text-align:right}' +
       '.okb{background:#fff;border:1px solid #d5dce2;border-radius:12px;padding:14px 16px;display:grid;gap:9px;box-shadow:0 2px 10px rgba(0,0,0,.05)}' +
-      '.okb h3{font-size:17px;margin:0;color:#1a252f}' +
-      '.okb .code{font-size:12.5px;color:#5d6d7e}' +
-      '.okb .pr{font-size:21px;font-weight:700;color:#c0392b}' +
-      '.okb .pr small{font-size:13px;font-weight:400;color:#5d6d7e;margin-inline-start:4px}' +
-      '.okb p{font-size:13.5px;color:#4a5a69;margin:0}' +
-      '.okb label{display:grid;gap:3px;font-size:13px;font-weight:700}' +
-      '.okb select{font:inherit;width:100%;padding:9px 10px;border:1px solid #b9c3cc;border-radius:8px;background:#fff;color:#1a252f}' +
-      '.okb button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#e67e22;color:#fff;font-size:15px}' +
+      '.okb h3{font-size:20px;margin:0;color:#1a252f}' +
+      '.okb .code{font-size:15px;color:#5d6d7e}' +
+      '.okb .pr{font-size:24px;font-weight:700;color:#c0392b}' +
+      '.okb .pr small{font-size:15px;font-weight:400;color:#5d6d7e;margin-inline-start:4px}' +
+      '.okb p{font-size:16px;color:#4a5a69;margin:0}' +
+      '.okb label{display:grid;gap:3px;font-size:15.5px;font-weight:700}' +
+      '.okb select{font:inherit;width:100%;padding:10px 10px;border:1px solid #b9c3cc;border-radius:8px;background:#fff;color:#1a252f;font-size:16px}' +
+      '.okb button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:12px 16px;background:#e67e22;color:#fff;font-size:17px}' +
       '.okb button:hover{background:#d35400}' +
       '.okb select:focus-visible,.okb button:focus-visible,.okb a:focus-visible{outline:3px solid #f39c12;outline-offset:2px}' +
-      '.okb .msg{min-height:22px;font-size:13.5px;color:#c0392b}' +
+      '.okb .msg{min-height:24px;font-size:16px;color:#c0392b}' +
       '.okb .msg.ok{color:#1e8449}' +
       '.okb .msg a{color:#1e6fa8;font-weight:700}' +
-      '.okb .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:3px 12px;justify-self:start}' +
+      '.okb .tag{display:inline-block;font-size:15px;font-weight:700;border-radius:20px;padding:3px 12px;justify-self:start}' +
       '.okb .tag.mk{background:#e8f1f8;color:#1e6fa8}.okb .tag.rd{background:#e6f4ea;color:#1e8449}.okb .tag.lw{background:#fdf0dc;color:#b9650a}.okb .tag.out{background:#fbe3e0;color:#c0392b}' +
-      '.okb .reqbox{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#f6f8fa;border:1px solid #d5dce2;border-radius:8px;padding:9px 10px;cursor:pointer}' +
+      '.okb .reqbox{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;background:#f6f8fa;border:1px solid #d5dce2;border-radius:8px;padding:9px 10px;cursor:pointer}' +
       '.okb .reqbox input{width:20px;height:20px;accent-color:#1e8449;margin:0}' +
       '.okb .reqbox.on{background:#e6f4ea;border-color:#1e8449;color:#1e8449}' +
       '.okb textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid #b9c3cc;border-radius:8px;min-height:84px;resize:vertical}' +
       '.okb button:disabled{background:#c9cfd4;cursor:not-allowed}' +
-      '.okb .ret{font-size:12.5px;color:#5d6d7e}' +
+      '.okb .ret{font-size:15px;color:#5d6d7e}' +
       '.okb .ret a{color:#1e6fa8}';
     document.head.appendChild(s);
   }
@@ -209,10 +206,10 @@
     if (revealStyled) return; revealStyled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.okb-add{background:#39ff14 !important;color:#0b1a05 !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(57,255,20,.45);transition:box-shadow .4s ease,transform .2s}' +
+      '.okb-add{background:#d81b60 !important;color:#fff !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(216,27,96,.45);transition:box-shadow .4s ease,transform .2s}' +
       '.okb-add:hover:not(:disabled){transform:translateY(-1px)}' +
       '.okb-add.okb-glow{animation:okbGlow 1.6s ease-in-out infinite}' +
-      '@keyframes okbGlow{0%,100%{box-shadow:0 0 10px rgba(57,255,20,.6)}50%{box-shadow:0 0 26px rgba(57,255,20,1),0 0 44px rgba(57,255,20,.6)}}';
+      '@keyframes okbGlow{0%,100%{box-shadow:0 0 10px rgba(216,27,96,.6)}50%{box-shadow:0 0 26px rgba(216,27,96,1),0 0 44px rgba(216,27,96,.6)}}';
     document.head.appendChild(s);
   }
   function armReveal(grid) {
@@ -233,6 +230,24 @@
     [].forEach.call(boxes, function (box) { io.observe(box); });
   }
 
+  // ===== دکمهٔ سبد خرید: همه‌جای سایت با رنگ سرخابی متضاد، متفاوت از بقیهٔ دکمه‌ها =====
+  function cartStyleAndFloat() {
+    var s = document.createElement('style');
+    s.textContent =
+      'a[href="/cart.html"].okc-nav,.nav-menu a[href="/cart.html"]{background:#d81b60 !important;color:#fff !important;font-weight:800 !important;border-radius:8px}' +
+      '.okc{position:fixed;bottom:22px;left:22px;z-index:99999;background:#d81b60;color:#fff !important;text-decoration:none;font:800 18px Vazirmatn,Tahoma,sans-serif;padding:14px 22px;border-radius:40px;box-shadow:0 6px 22px rgba(216,27,96,.55);display:flex;gap:8px;align-items:center}' +
+      '.okc:hover{background:#ad1457}.okc b{background:#fff;color:#d81b60;border-radius:20px;padding:0 9px;font-size:16px;min-width:26px;text-align:center}';
+    document.head.appendChild(s);
+    if (/\/cart\.html$/.test(location.pathname)) return;
+    var a = document.createElement('a'); a.href = '/cart.html'; a.className = 'okc'; a.setAttribute('aria-label', 'سبد خرید');
+    a.appendChild(document.createTextNode('🛒 سبد خرید'));
+    var b = document.createElement('b'); b.id = 'okc-n'; a.appendChild(b);
+    document.body.appendChild(a);
+    cartBadge();
+  }
+  function cartBadge() { var b = document.getElementById('okc-n'); if (b) { var n = count(); b.textContent = fmt(n); b.style.display = n ? '' : 'none'; } }
+  w.addEventListener('okcartchange', cartBadge);
+
   function mount(host, ids) {
     addStyle();
     host.textContent = '';
@@ -247,6 +262,7 @@
       mount(h, h.getAttribute('data-okbuy').split(',').map(function (s) { return s.trim(); }).filter(Boolean));
     });
     badge();
+    cartStyleAndFloat();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 
