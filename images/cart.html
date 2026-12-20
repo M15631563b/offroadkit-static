@@ -100,7 +100,11 @@ label{font-size:15.5px;font-weight:700;display:grid;gap:5px}
 <p>اطلاعات سفارش شما با موفقیت ثبت شد. مبلغ کل: <b id="done-total"></b> تومان.</p>
 <p>برای نهایی‌شدن سفارش، مرحلهٔ آخر پرداخت است؛ با دکمهٔ زیر به درگاه آنلاین بروید.</p>
 <button class="pay" id="payBtn" type="button">انتقال به درگاه پرداخت امن</button>
-<p class="sub" style="margin-top:10px">اگر سوالی دارید، از دکمهٔ «سبد خرید / چت» گوشهٔ صفحه با ما در تماس باشید.</p>
+<div class="row" style="margin-top:10px;gap:8px">
+<button class="rm" id="copyOrderBtn" type="button" style="background:#eef2f6;color:var(--blue);flex:1;padding:10px;border-radius:8px;font-size:15px">📋 کپی متن سفارش</button>
+<a id="waCoord" class="rm" href="#" target="_blank" rel="noopener" style="background:#eaf9ef;color:#1e8449;flex:1;padding:10px;border-radius:8px;font-size:15px;text-align:center;text-decoration:none">💬 هماهنگی در واتساپ</a>
+</div>
+<p class="sub" style="margin-top:10px">واتساپ فقط برای هماهنگی دستی شماست؛ باز شدنش خودکار نیست و خودتان باید رویش بزنید. سفارش شما همین الان ثبت شده.</p>
 </div>
 </main>
 
@@ -188,18 +192,46 @@ label{font-size:15.5px;font-weight:700;display:grid;gap:5px}
   form0.addEventListener('input', saveFormData);
   form0.addEventListener('change', saveFormData);
 
+  var WA_NUMBER = '989117421218';
+  function buildOrderText(form, itemsText, totalText){
+    var f = function(name){ var e = form.querySelector('[name="'+name+'"]'); return e ? e.value.trim() : ''; };
+    return [
+      'سفارش جدید از سایت آفرودکیت:',
+      'نام: '+f('name'),
+      'موبایل: '+f('phone'),
+      'محصولات: '+itemsText,
+      'جمع کل: '+totalText+' تومان',
+      'آدرس: '+f('province')+'، '+f('city')+'، '+f('address'),
+      'کدپستی: '+f('postal'),
+      'نحوه ارسال: '+f('shipping'),
+      'مدل خودرو: '+f('car')
+    ].concat(f('notes') ? ['توضیحات: '+f('notes')] : []).join('\n');
+  }
+
   function finishOrder(form){
     var total = $('f-total').value;
     var itemsParam = S.load().map(function(c){ return c.id + ':' + c.q; }).join(',');
+    var itemsText = $('f-items').value, totalText = fmt(+total);
     var fname = (form.querySelector('[name="name"]') || {}).value || '';
     $('done-name').textContent = fname.trim();
-    $('done-total').textContent = fmt(+total);
-    sendWelcomeEmail(form, $('f-items').value, fmt(+total));
+    $('done-total').textContent = totalText;
+    sendWelcomeEmail(form, itemsText, totalText);
     var pb = $('payBtn');
     pb.onclick = function(){
       var q = new URLSearchParams({ items: itemsParam, desc: 'سفارش آفرودکیت' });
       location.href = '/pay?' + q.toString();
     };
+    var orderText = buildOrderText(form, itemsText, totalText);
+    var copyBtn = $('copyOrderBtn');
+    copyBtn.onclick = function(){
+      var done = function(){ copyBtn.textContent = '✅ متن سفارش کپی شد'; setTimeout(function(){ copyBtn.textContent = '📋 کپی متن سفارش'; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(orderText).then(done).catch(function(){ window.prompt('متن سفارش را کپی کنید:', orderText); });
+      } else {
+        window.prompt('متن سفارش را کپی کنید:', orderText);
+      }
+    };
+    $('waCoord').href = 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(orderText);
     $('done').style.display = 'block'; form.style.display = 'none';
     S.save([]);
     try { localStorage.removeItem(FKEY); } catch(e){}
