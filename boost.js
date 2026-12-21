@@ -17,7 +17,7 @@
   var st = document.createElement('style');
   st.textContent =
     'body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") repeat}' +
-    '.nav-menu > li > a[href="/cart.html"]{background:#d81b60 !important;color:#fff !important;font-weight:800 !important}';
+    '.nav-menu > li > a[href="/cart.html"]{background:#b71c1c !important;color:#fff !important;font-weight:800 !important}';
   document.head.appendChild(st);
 
   // ===== ۲) فونت‌های ریز درشت‌تر می‌شوند =====
