@@ -2,7 +2,8 @@
 
 // قیمت‌ها به تومان؛ باید با PRODUCTS داخل shop.js یکی باشند. مبلغ همیشه همین‌جا و سمت سرور حساب می‌شود.
 const PRICES = {
-  bumper: 100000,      // ⚠️ قیمت تست؛ قبل از فروش واقعی (۲۶ میلیون) درست کن، هم اینجا هم در shop.js
+  'bumper-eco': 35000000,
+  'bumper-pro': 97000000,
   hood: 56000000,
   fender: 32000000,
   grille: 33000000,
@@ -18,7 +19,7 @@ const page = (title, body, status = 200) =>
     `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <style>body{font-family:Vazirmatn,Tahoma,sans-serif;background:#f4f6f8;color:#1a252f;font-size:20px;line-height:2;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px}
 .c{background:#fff;border-radius:16px;padding:28px;max-width:560px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-h1{font-size:30px}a.b{display:inline-block;margin-top:14px;background:#d81b60;color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px}</style></head><body><div class="c">${body}</div></body></html>`,
+h1{font-size:30px}a.b{display:inline-block;margin-top:14px;background:#b71c1c;color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:12px}</style></head><body><div class="c">${body}</div></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }
   );
 
@@ -79,4 +80,19 @@ async function handleCallback(request, env) {
   } catch (e) { return fail('تایید پرداخت ممکن نشد. اگر مبلغ کم شده، با ما تماس بگیرید.'); }
   const txt = (await r.text()).trim();
   let ok = false;
-  try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e)
+  try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e) { ok = txt === '1'; }
+  if (!ok) return fail('پرداخت تایید نشد. اگر مبلغ از حساب شما کسر شده، تا ۷۲ ساعت برگشت می‌خورد.');
+
+  return page('پرداخت موفق',
+    `<h1>✅ پرداخت موفق</h1><p>سفارش شما ثبت شد و ساخت به‌زودی شروع می‌شود.</p><p>کد پیگیری: <b>${String(trans_id).replace(/[^0-9A-Za-z-]/g, '')}</b></p><a class="b" href="/">بازگشت به سایت</a>
+<script>try{localStorage.removeItem('okcart2');localStorage.removeItem('okorder2')}catch(e){}</script>`);
+}
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/pay') return handlePay(request, env);
+    if (pathname === '/pay-callback') return handleCallback(request, env);
+    return env.ASSETS.fetch(request);
+  },
+};
