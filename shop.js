@@ -10,7 +10,10 @@
   //  stock: 0     ← تمام شده: فقط با تیک «درخواست سفارش» و نوشتن توضیحات ثبت می‌شود
   var LOW = 3;
   var PRODUCTS = [
-    { id: 'bumper', stock: null, code: '1', name: 'سپر آفرود جلو', price: 100000, groups: ['pickup', 'station', 'other'],
+    { id: 'bumper-eco', stock: null, code: '1', name: 'سپر آفرود جلو (اقتصادی)', price: 35000000, groups: ['pickup', 'station', 'other'],
+      page: '/products/offroad-bumper.html',
+      desc: 'بدون سوراخکاری نصب می‌شود و هر زمان بخواهید می‌توانید سپر فابریک را برگردانید. ضربه‌گیر فنری دارد.' },
+    { id: 'bumper-pro', stock: null, code: '1', name: 'سپر آفرود جلو (حرفه‌ای)', price: 97000000, groups: ['pickup', 'station', 'other'],
       page: '/products/offroad-bumper.html',
       desc: 'بدون سوراخکاری نصب می‌شود و هر زمان بخواهید می‌توانید سپر فابریک را برگردانید. ضربه‌گیر فنری دارد.' },
     { id: 'hood', stock: null, code: '2', name: 'کاپوت (با هود)', price: 56000000, groups: ['pickup', 'station', 'other'],
@@ -31,6 +34,9 @@
     { id: 'abs-grille', stock: null, code: '8', name: 'جلوپنجره و گارد دست‌ساز ABS (طرح اختصاصی)', price: 43000000, groups: ['pickup', 'station', 'other'],
       page: '/products/abs-grille-guard.html',
       desc: 'طرح دست‌ساز و اختصاصی از جنس ABS، مناسب برای تمام خودروهای آفرود و باگی‌های دست‌ساز. با تغییرات جزئی مطابق سفارش شما ساخته می‌شود.' }
+    ,{ id: 'running-board', stock: null, code: '9', name: 'رکاب اتومات برقی', price: 0, inquiry: true, range: [25000000, 255000000], groups: ['pickup', 'station', 'other'],
+      page: '/products/electric-running-board.html',
+      desc: 'طراحی و سفارش رکاب اتومات برقی مناسب خودروهای پیکاپ و شاسی‌بلند. قیمت بسته به طرح و خودرو از ۲۵ تا ۲۵۵ میلیون تومان.' }
   ];
 
   var COLORS = ['سفید', 'مشکی', 'نقره‌ای', 'خاکستری', 'آبی', 'قرمز', 'سبز', 'زیتونی (ارتشی)', 'شنی (بژ)', 'نارنجی',
@@ -50,7 +56,7 @@
 
   // ===== سبد خرید =====
   function load() {
-    try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(c)) return []; var ok = c.filter(function (x) { return find(x.id); }); if (ok.length !== c.length) { try { localStorage.setItem(KEY, JSON.stringify(ok)); } catch (e) {} } return ok; } catch (e) { return []; }
+    try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(c)) return []; var ok = c.filter(function (x) { var p0 = find(x.id); return p0 && !p0.inquiry; }); if (ok.length !== c.length) { try { localStorage.setItem(KEY, JSON.stringify(ok)); } catch (e) {} } return ok; } catch (e) { return []; }
   }
   function save(cart) {
     try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
@@ -129,7 +135,35 @@
     return { box: lb, sel: sel };
   }
 
+  function buildInquiry(p) {
+    var b = el('div', 'okb'); b.id = 'product-' + p.id; b.setAttribute('data-okb-box', '1');
+    var tag = el('span', 'tag mk', 'قیمت نهایی بعد از استعلام'); b.appendChild(tag);
+    b.appendChild(el('h3', null, p.name));
+    b.appendChild(el('div', 'code', 'کد محصول: ' + fmt(p.code)));
+    var pr = el('div', 'pr', 'از ' + fmt(p.range[0]) + ' تا ' + fmt(p.range[1]) + ' '); pr.appendChild(el('small', null, 'تومان'));
+    b.appendChild(pr);
+    b.appendChild(el('p', null, p.desc));
+    var veh = select('خودرو', null, 'انتخاب خودرو', p.groups);
+    b.appendChild(veh.box);
+    var lb = el('label', null, 'توضیحات (مدل و سال خودرو، رنگ، نکات دلخواه)');
+    var note = el('textarea'); note.setAttribute('aria-label', 'توضیحات'); lb.appendChild(note); b.appendChild(lb);
+    var btn = el('button', 'okb-add', 'استعلام قیمت و سفارش در واتساپ'); btn.type = 'button';
+    var msg = el('div', 'msg'); msg.setAttribute('role', 'status');
+    btn.onclick = function () {
+      msg.textContent = '';
+      if (!veh.sel.value) { msg.textContent = 'ابتدا خودرو را انتخاب کنید.'; veh.sel.focus(); return; }
+      var t = 'سلام، استعلام قیمت و سفارش ' + p.name + ' (کد ' + p.code + ')\nخودرو: ' + veh.sel.value + (note.value.trim() ? '\nتوضیحات: ' + note.value.trim() : '');
+      w.open('https://wa.me/989117421218?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    };
+    b.appendChild(btn); b.appendChild(msg);
+    var ret = el('div', 'ret', 'قیمت دقیق پس از بررسی خودرو و طرح اعلام می‌شود. ');
+    var ra = el('a', null, 'شرایط مرجوعی و عودت وجه'); ra.href = '/return-policy.html'; ret.appendChild(ra);
+    b.appendChild(ret);
+    return b;
+  }
+
   function buildBox(p) {
+    if (p.inquiry) return buildInquiry(p);
     var b = el('div', 'okb');
     b.id = 'product-' + p.id;
     var st = p.stock, ready = typeof st === 'number', out = ready && st <= 0, low = ready && st > 0 && st <= LOW;
@@ -206,10 +240,10 @@
     if (revealStyled) return; revealStyled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.okb-add{background:#d81b60 !important;color:#fff !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(216,27,96,.45);transition:box-shadow .4s ease,transform .2s}' +
+      '.okb-add{background:#b71c1c !important;color:#fff !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(183,28,28,.45);transition:box-shadow .4s ease,transform .2s}' +
       '.okb-add:hover:not(:disabled){transform:translateY(-1px)}' +
       '.okb-add.okb-glow{animation:okbGlow 1.6s ease-in-out infinite}' +
-      '@keyframes okbGlow{0%,100%{box-shadow:0 0 10px rgba(216,27,96,.6)}50%{box-shadow:0 0 26px rgba(216,27,96,1),0 0 44px rgba(216,27,96,.6)}}';
+      '@keyframes okbGlow{0%,100%{box-shadow:0 0 10px rgba(183,28,28,.6)}50%{box-shadow:0 0 26px rgba(183,28,28,1),0 0 44px rgba(183,28,28,.6)}}';
     document.head.appendChild(s);
   }
   function armReveal(grid) {
@@ -234,9 +268,9 @@
   function cartStyleAndFloat() {
     var s = document.createElement('style');
     s.textContent =
-      'a[href="/cart.html"].okc-nav,.nav-menu a[href="/cart.html"]{background:#d81b60 !important;color:#fff !important;font-weight:800 !important;border-radius:8px}' +
-      '.okc{position:fixed;bottom:22px;left:22px;z-index:99999;background:#d81b60;color:#fff !important;text-decoration:none;font:800 18px Vazirmatn,Tahoma,sans-serif;padding:14px 22px;border-radius:40px;box-shadow:0 6px 22px rgba(216,27,96,.55);display:flex;gap:8px;align-items:center}' +
-      '.okc:hover{background:#ad1457}.okc b{background:#fff;color:#d81b60;border-radius:20px;padding:0 9px;font-size:16px;min-width:26px;text-align:center}';
+      'a[href="/cart.html"].okc-nav,.nav-menu a[href="/cart.html"]{background:#b71c1c !important;color:#fff !important;font-weight:800 !important;border-radius:8px}' +
+      '.okc{position:fixed;bottom:22px;left:22px;z-index:99999;background:#b71c1c;color:#fff !important;text-decoration:none;font:800 18px Vazirmatn,Tahoma,sans-serif;padding:14px 22px;border-radius:40px;box-shadow:0 6px 22px rgba(183,28,28,.55);display:flex;gap:8px;align-items:center}' +
+      '.okc:hover{background:#8e0000}.okc b{background:#fff;color:#b71c1c;border-radius:20px;padding:0 9px;font-size:16px;min-width:26px;text-align:center}';
     document.head.appendChild(s);
     if (/\/cart\.html$/.test(location.pathname)) return;
     var a = document.createElement('a'); a.href = '/cart.html'; a.className = 'okc'; a.setAttribute('aria-label', 'سبد خرید');
@@ -252,7 +286,9 @@
     addStyle();
     host.textContent = '';
     var grid = el('div', 'okb-grid');
-    ids.forEach(function (id) { var p = find(id); if (p) grid.appendChild(buildBox(p)); });
+    var ALIAS = { bumper: ['bumper-eco', 'bumper-pro'] };
+    var all = []; ids.forEach(function (id) { (ALIAS[id] || [id]).forEach(function (x) { all.push(x); }); });
+    all.forEach(function (id) { var p = find(id); if (p) grid.appendChild(buildBox(p)); });
     host.appendChild(grid);
     armReveal(grid);
   }
