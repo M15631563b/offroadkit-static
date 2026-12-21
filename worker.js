@@ -79,4 +79,4 @@ async function handleCallback(request, env) {
   } catch (e) { return fail('تایید پرداخت ممکن نشد. اگر مبلغ کم شده، با ما تماس بگیرید.'); }
   const txt = (await r.text()).trim();
   let ok = false;
-  try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e) 
+  try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e)
