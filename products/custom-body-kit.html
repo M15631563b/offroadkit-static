@@ -62,6 +62,21 @@ ol.steps span{font-size:1rem;color:var(--muted)}
 .gallery figure img{width:100%;border-radius:8px}
 .gallery figcaption{font-size:0.95rem;color:var(--muted);margin-top:6px}
 .gallery .wide{grid-column:1/-1}
+.kit-carousel{width:100%;max-width:560px;margin:0 auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 44px rgba(0,0,0,.22);overflow:hidden}
+.kit-carousel-stage{position:relative;aspect-ratio:4/3;background:#e7ece9;border-radius:12px;overflow:hidden}
+.kit-carousel-image{width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .18s ease}
+.kit-carousel-count{position:absolute;top:12px;right:12px;background:rgba(12,25,27,.78);color:#fff;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}
+.kit-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 4px}
+.kit-carousel-controls button{border:0;cursor:pointer}
+.kit-carousel-prev,.kit-carousel-next{width:42px;height:42px;border-radius:50%;background:var(--teal-d);color:#fff;font-size:30px;line-height:1}
+.kit-carousel-prev:hover,.kit-carousel-next:hover{background:var(--mud)}
+.kit-carousel-dots{display:flex;align-items:center;justify-content:center;gap:8px}
+.kit-carousel-dots button{width:9px;height:9px;border-radius:50%;background:#b8c4bf;padding:0}
+.kit-carousel-dots button.active{width:26px;border-radius:10px;background:var(--mud)}
+.kit-carousel-caption{text-align:center;color:var(--muted);font-size:14px;padding:3px 8px 2px}
+@media(max-width:760px){.kit-carousel{max-width:100%;padding:8px}.kit-carousel-stage{aspect-ratio:4/3}.kit-carousel-prev,.kit-carousel-next{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.kit-carousel-image{transition:none}}
+
 details{background:var(--white);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:8px;color:var(--muted)}
@@ -107,7 +122,24 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
    <a class="btn" href="https://wa.me/989117421218">مشاوره در واتساپ</a>
    <a class="btn alt" href="#gallery">دیدن نمونه‌کارها</a>
   </div>
-  <img src="/images/pajan-front-view.webp" width="692" height="1536" alt="نمای جلوی پاژن سفید با کیت بدنه اختصاصی، جلوپنجرهٔ مشبک و سپر مشکی">
+  <div class="kit-carousel" aria-label="گالری تصاویر کیت بدنه" data-kit-carousel>
+   <div class="kit-carousel-stage">
+    <img class="kit-carousel-image" src="/images/pajan-front-view.webp" width="692" height="1536" alt="نمای جلوی پاژن سفید با کیت بدنه اختصاصی، جلوپنجرهٔ مشبک و سپر مشکی" fetchpriority="high">
+    <span class="kit-carousel-count" aria-live="polite">۱ / ۵</span>
+   </div>
+   <div class="kit-carousel-controls">
+    <button type="button" class="kit-carousel-prev" aria-label="تصویر قبلی">‹</button>
+    <div class="kit-carousel-dots" aria-label="انتخاب تصویر">
+     <button type="button" class="active" aria-label="تصویر ۱" aria-current="true"></button>
+     <button type="button" aria-label="تصویر ۲"></button>
+     <button type="button" aria-label="تصویر ۳"></button>
+     <button type="button" aria-label="تصویر ۴"></button>
+     <button type="button" aria-label="تصویر ۵"></button>
+    </div>
+    <button type="button" class="kit-carousel-next" aria-label="تصویر بعدی">›</button>
+   </div>
+   <p class="kit-carousel-caption" aria-live="polite">نمای جلوی پاژن با کیت بدنه اختصاصی</p>
+  </div>
  </div>
 </div>
 
@@ -194,18 +226,7 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
  </div>
 </section>
 
-<section id="gallery" style="background:var(--white)">
- <div class="wrap">
-  <h2>نمونه‌کار و طراحی</h2>
-  <div class="gallery">
-   <figure class="wide"><img src="/images/workshop-render-engineer.webp" width="1525" height="688" loading="lazy" alt="پاژن سفید با کیت بدنه در کارگاه؛ پس‌زمینهٔ کارگاه با هوش مصنوعی ساخته شده"><figcaption>تصویر خودرو واقعی است، ولی پس‌زمینه با هوش مصنوعی ساخته شده است</figcaption></figure>
-   <figure><img src="/images/workshop-render-front.webp" width="1525" height="688" loading="lazy" alt="نمای روبروی پاژن سفید با کیت بدنه؛ پس‌زمینهٔ کارگاه با هوش مصنوعی ساخته شده"><figcaption>تصویر خودرو واقعی است، ولی پس‌زمینه با هوش مصنوعی ساخته شده است</figcaption></figure>
-   <figure><img src="/images/pajan-side-view.webp" width="1536" height="691" loading="lazy" alt="پاژن دوکابین سفید در زمین خاکی"><figcaption>پاژن دوکابین، عکس واقعی</figcaption></figure>
-   <figure><img src="/images/pajan-garage-front.webp" width="1400" height="630" loading="lazy" alt="نمای روبروی پاژن سفید با کیت بدنه اختصاصی، جلوپنجرهٔ مشبک و سپر مشکی داخل کارگاه"><figcaption>نمای روبروی پاژن با کیت بدنه</figcaption></figure>
-   <figure><img src="/images/pajan-outdoor-front.webp" width="1400" height="933" loading="lazy" alt="نمای روبروی پاژن سفید با کیت بدنه اختصاصی، چراغ‌های حلقه‌ای و سپر آفرود"><figcaption>نمای روبرو، کیت بدنه و سپر آفرود</figcaption></figure>
-  </div>
- </div>
-</section>
+
 
 <section>
  <div class="wrap">
@@ -231,6 +252,41 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
  <div class="wrap">کارگاه رشت، جانبازان، جنب کاله | کارگاه لنگرود، کومله | کارگاه زنجان، کیلومتر ۱۵ جادهٔ زنجان به تبریز<br>دفتر: زنجان، خیابان سعدی، کوچه طهماسبی، پلاک ۳۴۵۴، واحد ۵ | info@offroadkit.ir</div>
 </footer>
 
+<script>
+(function(){
+ var root=document.querySelector('[data-kit-carousel]');
+ if(!root)return;
+ var slides=[
+  {src:'/images/pajan-front-view.webp',alt:'نمای جلوی پاژن سفید با کیت بدنه اختصاصی، جلوپنجرهٔ مشبک و سپر مشکی',caption:'نمای جلوی پاژن با کیت بدنه اختصاصی'},
+  {src:'/images/workshop-render-engineer.webp',alt:'پاژن سفید با کیت بدنه در نمای کارگاه؛ پس‌زمینه با هوش مصنوعی ساخته شده',caption:'نمای کارگاهی؛ پس‌زمینه تصویر با هوش مصنوعی ساخته شده است'},
+  {src:'/images/workshop-render-front.webp',alt:'نمای روبروی پاژن سفید با کیت بدنه؛ پس‌زمینه با هوش مصنوعی ساخته شده',caption:'نمای روبرو در فضای کارگاهی'},
+  {src:'/images/pajan-side-view.webp',alt:'پاژن دوکابین سفید در زمین خاکی، نمای کناری واقعی',caption:'نمای کناری خودرو؛ عکس واقعی'},
+  {src:'/images/pajan-garage-front.webp',alt:'نمای روبروی پاژن سفید با جلوپنجره مشبک و سپر مشکی در کارگاه',caption:'نمای روبرو در کارگاه'}
+ ];
+ var img=root.querySelector('.kit-carousel-image'),count=root.querySelector('.kit-carousel-count'),caption=root.querySelector('.kit-carousel-caption'),dots=[].slice.call(root.querySelectorAll('.kit-carousel-dots button'));
+ var index=0,startX=0;
+ function show(n){
+  index=(n+slides.length)%slides.length;
+  img.style.opacity='.25';
+  var next=new Image();
+  next.onload=function(){img.src=slides[index].src;img.alt=slides[index].alt;img.style.opacity='1';};
+  next.onerror=function(){img.style.opacity='1';};
+  next.src=slides[index].src;
+  count.textContent=(index+1).toLocaleString('fa-IR')+' / '+slides.length.toLocaleString('fa-IR');
+  caption.textContent=slides[index].caption;
+  dots.forEach(function(dot,i){dot.classList.toggle('active',i===index);if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+ }
+ root.querySelector('.kit-carousel-prev').addEventListener('click',function(){show(index-1);});
+ root.querySelector('.kit-carousel-next').addEventListener('click',function(){show(index+1);});
+ dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i);});});
+ var stage=root.querySelector('.kit-carousel-stage');
+ stage.addEventListener('touchstart',function(e){if(e.touches.length)startX=e.touches[0].clientX;},{passive:true});
+ stage.addEventListener('touchend',function(e){if(!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));},{passive:true});
+ stage.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(index+1);if(e.key==='ArrowRight')show(index-1);});
+ stage.tabIndex=0;
+ show(0);
+})();
+</script>
 <script src="/shop.js" defer></script>
 <script src="/feedback.js" defer></script>
 <script src="/contact.js" defer></script>
