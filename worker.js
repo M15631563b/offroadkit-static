@@ -189,7 +189,6 @@ async function handlePay(request, env) {
   let res;
   try { res = await fetch(BITPAY + '/gateway-send', { method: 'POST', body }); }
   catch (e) { return page('خطا', '<h1>اتصال به درگاه برقرار نشد</h1><p>چند دقیقه بعد دوباره تلاش کنید.</p><a class="b" href="/cart.html">بازگشت به سبد</a>', 502); }
-  const code = parseInt((await res.text()).trim(), 10);
   if (!res.ok) return page('خطای درگاه', '<h1>درگاه درخواست را نپذیرفت</h1><p>پاسخ نامعتبر از درگاه دریافت شد.</p><a class="b" href="/cart.html">بازگشت به سبد</a>', 502);
   const code = parseInt((await res.text()).trim(), 10);
   if (!Number.isSafeInteger(code) || code <= 0) {
