@@ -105,7 +105,7 @@ async function handleOrderCreate(request, env) {
   for (const item of items) {
     const id = String(item.id || '');
     const qty = Number(item.q);
-    if (!(id in PRICES) || !Number.isInteger(qty) || qty < 1 || qty > 99) {
+    if (!Object.prototype.hasOwnProperty.call(PRICES, id) || !Object.prototype.hasOwnProperty.call(PRODUCT_PATHS, id) || !Number.isInteger(qty) || qty < 1 || qty > 99) {
       return json({ success: false, error: 'invalid_item' }, 400);
     }
     const price = PRICES[id];
@@ -175,8 +175,9 @@ async function handlePay(request, env) {
   const url = new URL(request.url);
   const orderId = url.searchParams.get('order_id') || '';
   if (!/^[0-9a-f-]{36}$/i.test(orderId)) return page('سفارش نامعتبر', '<h1>شناسه سفارش نامعتبر است</h1>', 400);
-  const order = await env.DB.prepare('SELECT id, order_value, status FROM orders WHERE id = ?').bind(orderId).first();
+  const order = await env.DB.prepare('SELECT id, order_value, status, payment_id FROM orders WHERE id = ?').bind(orderId).first();
   if (!order || order.status !== 'pending') return page('سفارش یافت نشد', '<h1>سفارش معتبر یا در انتظار پرداخت نیست</h1>', 404);
+  if (order.payment_id) return Response.redirect(`${BITPAY}/gateway-${encodeURIComponent(order.payment_id)}-get`, 303);
   if (!env.BITPAY_API) return page('خطای تنظیمات', '<h1>درگاه هنوز تنظیم نشده</h1><p>کلید BITPAY_API در کلادفلر ثبت نشده است.</p>', 500);
   const body = new URLSearchParams({
     api: env.BITPAY_API,
@@ -189,7 +190,28 @@ async function handlePay(request, env) {
   try { res = await fetch(BITPAY + '/gateway-send', { method: 'POST', body }); }
   catch (e) { return page('خطا', '<h1>اتصال به درگاه برقرار نشد</h1><p>چند دقیقه بعد دوباره تلاش کنید.</p><a class="b" href="/cart.html">بازگشت به سبد</a>', 502); }
   const code = parseInt((await res.text()).trim(), 10);
-  if (!(code >async function handleCallback(request, env) {
+  if (!res.ok) return page('خطای درگاه', '<h1>درگاه درخواست را نپذیرفت</h1><p>پاسخ نامعتبر از درگاه دریافت شد.</p><a class="b" href="/cart.html">بازگشت به سبد</a>', 502);
+  const code = parseInt((await res.text()).trim(), 10);
+  if (!Number.isSafeInteger(code) || code <= 0) {
+    return page('خطای درگاه', '<h1>درگاه درخواست را نپذیرفت</h1><p>کد پاسخ معتبر نیست.</p><a class="b" href="/cart.html">بازگشت به سبد</a>', 502);
+  }
+  try {
+    const linked = await env.DB.prepare(
+      "UPDATE orders SET payment_id = ? WHERE id = ? AND status = 'pending' AND payment_id IS NULL"
+    ).bind(String(code), orderId).run();
+    if (!linked.meta || linked.meta.changes !== 1) {
+      const current = await env.DB.prepare('SELECT payment_id FROM orders WHERE id = ?').bind(orderId).first();
+      if (!current || String(current.payment_id || '') !== String(code)) {
+        return page('خطای ثبت پرداخت', '<h1>اتصال پرداخت به سفارش انجام نشد</h1><p>لطفاً دوباره از سبد خرید اقدام کنید.</p>', 409);
+      }
+    }
+  } catch (e) {
+    return page('خطای ثبت پرداخت', '<h1>ذخیره شناسه پرداخت انجام نشد</h1><p>لطفاً با پشتیبانی تماس بگیرید.</p>', 500);
+  }
+  return Response.redirect(`${BITPAY}/gateway-${code}-get`, 303);
+}
+
+async function handleCallback(request, env) {
   let data = new URL(request.url).searchParams;
   if (request.method === 'POST') {
     try { data = await request.formData(); } catch (e) {}
@@ -198,6 +220,14 @@ async function handlePay(request, env) {
   const fail = (msg) => page('پرداخت ناموفق', `<h1>❌ پرداخت انجام نشد</h1><p>${msg}</p><a class="b" href="/cart.html">بازگشت به سبد</a>`);
   if (!trans_id || !id_get) return fail('اطلاعات بازگشت از درگاه ناقص است.');
   if (!env.DB) return page('خطای ثبت سفارش', '<h1>ذخیره‌سازی سفارش در دسترس نیست</h1><p>برای بررسی پرداخت با پشتیبانی تماس بگیرید.</p>', 503);
+  if (!env.BITPAY_API) return page('خطای تنظیمات', '<h1>تنظیمات درگاه در دسترس نیست</h1><p>برای بررسی پرداخت با پشتیبانی تماس بگیرید.</p>', 503);
+  let order;
+  try {
+    order = await env.DB.prepare('SELECT id, status, transaction_id FROM orders WHERE payment_id = ?').bind(String(id_get)).first();
+  } catch (e) {
+    return page('خطای ثبت سفارش', '<h1>خواندن سفارش ممکن نشد</h1><p>برای بررسی پرداخت با پشتیبانی تماس بگیرید.</p>', 503);
+  }
+  if (!order) return fail('سفارش متناظر با شناسه پرداخت پیدا نشد.');
   let r;
   try {
     r = await fetch(BITPAY + '/gateway-result-second', {
@@ -205,15 +235,25 @@ async function handlePay(request, env) {
       body: new URLSearchParams({ api: env.BITPAY_API, id_get, trans_id, json: '1' }),
     });
   } catch (e) { return fail('تایید پرداخت ممکن نشد. اگر مبلغ کم شده، با ما تماس بگیرید.'); }
+  if (!r.ok) return fail('پاسخ تایید پرداخت از درگاه معتبر نبود.');
   const txt = (await r.text()).trim();
   let ok = false;
   try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e) { ok = txt === '1'; }
   if (!ok) return fail('پرداخت تایید نشد. اگر مبلغ از حساب شما کسر شده، تا ۷۲ ساعت برگشت می‌خورد.');
   const now = new Date().toISOString();
+  if (order.status === 'completed' && String(order.transaction_id || '') === String(trans_id)) {
+    return page('پرداخت موفق', `<h1>✅ پرداخت موفق</h1><p>سفارش شما قبلاً ثبت نهایی شده است.</p><p>کد پیگیری: <b>${String(trans_id).replace(/[^0-9A-Za-z-]/g, '')}</b></p><a class="b" href="/">بازگشت به سایت</a>`);
+  }
+  if (order.status !== 'pending') return page('نیاز به بررسی', '<h1>وضعیت سفارش نیازمند بررسی است</h1><p>با پشتیبانی تماس بگیرید.</p>', 202);
   const update = await env.DB.prepare(
-    "UPDATE orders SET status = 'completed', last_updated_timestamp = ?, transaction_id = ? WHERE payment_id = ? AND status = 'pending'"
-  ).bind(now, String(trans_id).slice(0, 120), String(id_get)).run();
-  if (!update.meta || update.meta.changes !== 1) return page('نیاز به بررسی', '<h1>پرداخت تایید شد</h1><p>ثبت نهایی سفارش نیازمند بررسی پشتیبانی است. کد پیگیری را نگه دارید.</p>', 202);
+    "UPDATE orders SET status = 'completed', last_updated_timestamp = ?, transaction_id = ? WHERE id = ? AND payment_id = ? AND status = 'pending'"
+  ).bind(now, String(trans_id).slice(0, 120), order.id, String(id_get)).run();
+  if (!update.meta || update.meta.changes !== 1) {
+    const current = await env.DB.prepare('SELECT status, transaction_id FROM orders WHERE id = ?').bind(order.id).first();
+    if (!current || current.status !== 'completed' || String(current.transaction_id || '') !== String(trans_id)) {
+      return page('نیاز به بررسی', '<h1>پرداخت تایید شد</h1><p>ثبت نهایی سفارش نیازمند بررسی پشتیبانی است. کد پیگیری را نگه دارید.</p>', 202);
+    }
+  }
   return page('پرداخت موفق',
     `<h1>✅ پرداخت موفق</h1><p>سفارش شما ثبت شد و ساخت به‌زودی شروع می‌شود.</p><p>کد پیگیری: <b>${String(trans_id).replace(/[^0-9A-Za-z-]/g, '')}</b></p><a class="b" href="/">بازگشت به سایت</a>
 <script>try{localStorage.removeItem('okcart2');localStorage.removeItem('okorder2')}catch(e){}</script>`);
