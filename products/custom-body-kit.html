@@ -100,8 +100,7 @@ footer{margin-top:24px;background:#1a252f;color:#e8eef3;padding:18px 0;text-alig
   {src:'/images/pajan-front-view.webp',alt:'نمای جلوی پاژن با کیت بدنه اختصاصی'},
   {src:'/images/pajan-garage-front.webp',alt:'نمای روبروی پاژن در کارگاه'},
   {src:'/images/pajan-outdoor-front.webp',alt:'نمای روبروی پاژن در فضای باز'},
-  {src:'/images/workshop-render-front.webp',alt:'نمای روبروی پاژن در فضای کارگاهی؛ تصویر رندر'},
-  {src:'/images/workshop-render-engineer.webp',alt:'نمای کارگاهی پاژن؛ تصویر رندر'}
+  
  ];
  const img=root.querySelector('img'),counter=root.querySelector('.counter'),stage=root.querySelector('.stage');let n=0,x=0;
  function show(k){n=(k+slides.length)%slides.length;img.src=slides[n].src;img.alt=slides[n].alt;counter.textContent=(n+1).toLocaleString('fa-IR')+' / '+slides.length.toLocaleString('fa-IR');}
