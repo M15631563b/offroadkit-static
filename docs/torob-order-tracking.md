@@ -18,7 +18,7 @@ npx wrangler d1 execute offroadkit-orders --remote --file=./schema/torob-orders.
 
 ## ۲. اتصال D1 به Worker
 
-فایل `wrangler.jsonc` اکنون binding با نام `DB` و شناسه دیتابیس موجود را تعریف می‌کند. در استقرار Cloudflare باید همین binding در Worker با نام `calm-fire-6b99` فعال باشد.
+فایل `wrangler.jsonc` اکنون binding با نام `DB` و شناسه دیتابیس موجود را تعریف می‌کند. مسیر `/*` نیز عمداً در `run_worker_first` قرار گرفته تا Worker درخواست صفحه‌های محصول را هم ببیند و بتواند `torob_clid` را پیش از تحویل فایل استاتیک در cookie ذخیره کند. در استقرار Cloudflare باید همین binding در Worker با نام `calm-fire-6b99` فعال باشد.
 
 ## ۳. تنظیم متغیر فعال‌سازی
 
