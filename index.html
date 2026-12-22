@@ -296,6 +296,17 @@
         .kit-gallery figcaption{font-size: 14px;color:#777;margin-top:5px}
         @media(max-width:700px){.kit-split,.kit-gallery{grid-template-columns:1fr}}
 
+
+        /* ===== ردیف‌های کشویی صفحه اصلی ===== */
+        .home-accordion-list{max-width:900px;margin:0 auto 24px;display:grid;gap:9px}
+        .home-accordion-list details{background:#fff;border:1px solid #e1e6e9;border-radius:10px;overflow:hidden}
+        .home-accordion-list summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;color:#2c3e50;position:relative;padding-left:44px}
+        .home-accordion-list summary::-webkit-details-marker{display:none}
+        .home-accordion-list summary:after{content:"＋";position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#e67e22;font-size:20px}
+        .home-accordion-list details[open] summary:after{content:"−"}
+        .home-accordion-list details p{margin:0;padding:0 18px 8px;color:#666;font-size:14px;line-height:1.9}
+        .home-accordion-list .more{display:inline-block;margin:0 18px 14px;color:#1683bd;font-weight:700;font-size:14px}
+
         /* ===== دسته‌بندی محصولات ===== */
         .categories {
             display: grid;
@@ -964,102 +975,36 @@
     </div>
 </section>
 
-<!-- ===== خدمات ساخت بدنه ===== -->
+<!-- ===== خدمات ساخت بدنه؛ فهرست کشویی ===== -->
 <section id="services" style="background:linear-gradient(180deg, rgba(52,152,219,0.06), rgba(230,126,34,0.05));">
     <div class="container">
         <div class="section-title">
             <h2>ساخت بدنهٔ سفارشی برای انواع خودرو</h2>
-            <p>از گلگیر تا کیت بدنهٔ کامل، مطابق مدل و طرح شما</p>
+            <p>موضوع موردنظر را باز کنید؛ برای جزئیات کامل وارد صفحه اختصاصی شوید.</p>
         </div>
-        <div class="kit-models">
-            <div>
-                <h3>کیت بدنه سفارشی سدان</h3>
-                <p>طراحی و ساخت کیت بدنهٔ اسپرت برای خودروهای سدان، با قطعاتی که اندازهٔ دقیق مدل شما را دارند.</p>
-            </div>
-            <div>
-                <h3>کیت بدنه پیکاپ</h3>
-                <p>ساخت کیت بدنه، سپر و قطعات ظاهری پیکاپ برای ظاهر جذاب‌تر و آماده‌سازی آفرود.</p>
-            </div>
-            <div>
-                <h3>ساخت گلگیر</h3>
-                <p>گلگیر کشیده و سفارشی برای لاستیک‌های درشت‌تر و ظاهر اسپرت‌تر خودرو.</p>
-            </div>
-            <div>
-                <h3>بدنه اسپرت و جذاب</h3>
-                <p>طراحی بدنهٔ متفاوت و خاص: کاپوت، جلوپنجره و سپر مطابق سلیقهٔ شما.</p>
-            </div>
+        <div class="home-accordion-list">
+            <details><summary>کیت بدنه سفارشی سدان</summary><p>طراحی و ساخت کیت بدنه اسپرت متناسب با ابعاد و مدل خودروهای سدان...</p><a class="more" href="/answers/sedan-body-kit.html">ادامه مطلب ←</a></details>
+            <details><summary>کیت بدنه سفارشی پیکاپ</summary><p>ساخت قطعات بدنه، سپر و جزئیات ظاهری پیکاپ برای استفاده شهری و آفرودی...</p><a class="more" href="/answers/pickup-body-kit.html">ادامه مطلب ←</a></details>
+            <details><summary>ساخت گلگیر و فلاپ</summary><p>گلگیرهای سفارشی و فلاپ متناسب با لاستیک‌های بزرگ‌تر و فرم بدنه خودرو...</p><a class="more" href="/answers/custom-fenders.html">ادامه مطلب ←</a></details>
+            <details><summary>قطعات کیت کامل بدنه</summary><p>آشنایی با اجزای کیت بدنه و قطعات قابل سفارش برای خودروی شما...</p><a class="more" href="/answers/kit-parts.html">ادامه مطلب ←</a></details>
+            <details><summary>طراحی بدنه اسپرت و جذاب خودرو</summary><p>طراحی اختصاصی کاپوت، جلوپنجره، سپر و سایر جزئیات ظاهری خودرو...</p><a class="more" href="/answers/sport-body-design.html">ادامه مطلب ←</a></details>
+            <details><summary>قیمت و نحوه سفارش</summary><p>مراحل ثبت سفارش، بررسی مدل خودرو و برآورد هزینه ساخت قطعات...</p><a class="more" href="/answers/pricing.html">ادامه مطلب ←</a></details>
+            <details><summary>گارانتی و خدمات پس از فروش</summary><p>شرایط پشتیبانی و خدمات مربوط به قطعات و سفارش‌های آفرودکیت...</p><a class="more" href="/answers/warranty.html">ادامه مطلب ←</a></details>
         </div>
-        <div class="kit-models">
-            <div>
-                <h3>بدنه حرفه‌ای</h3>
-                <p>قالب یک‌تکه و فیبر کربن؛ سبک و محکم، بیشترین کیفیت و بیشترین قیمت.</p>
-            </div>
-            <div>
-                <h3>بدنه متوسط</h3>
-                <p>قالب یک‌تکه با فایبرگلاس؛ استحکام بالا با قیمت متوسط.</p>
-            </div>
-            <div>
-                <h3>بدنه اقتصادی</h3>
-                <p>پرینت سه‌بعدی ABS با فوم؛ کم‌هزینه‌ترین روش.</p>
-            </div>
-        </div>
-        <p style="text-align:center;max-width:760px;margin:0 auto 20px;color:#555;font-size:16px">ساخت کیت بدنه در رشت، لنگرود، زنجان و گیلان: کارگاه رشت (جانبازان، جنب کاله)، کارگاه لنگرود (کومله) و کارگاه زنجان (کیلومتر ۱۵ جادهٔ زنجان به تبریز). کیت بدنه، گلگیر و بدنهٔ اسپرت برای سدان و پیکاپ، با ارسال به سراسر ایران.</p>
-        <p style="text-align:center"><a href="/products/custom-body-kit.html" class="btn btn-primary">جزئیات و روش‌های ساخت</a> <a href="/products/custom-motorcycle.html" class="btn btn-secondary" style="border:2px solid #2c3e50">موتور سفارشی</a></p>
+        <p style="text-align:center"><a href="/products/custom-body-kit.html" class="btn btn-primary">مشاهده کیت بدنه و نمونه‌کارها</a> <a href="/products/custom-motorcycle.html" class="btn btn-secondary" style="border:2px solid #2c3e50">موتور سفارشی</a></p>
     </div>
 </section>
 
-<!-- ===== سفر و کمپینگ ===== -->
+<!-- ===== سفر و کمپینگ؛ فهرست کشویی ===== -->
 <section class="travel-section" id="travel">
     <div class="container">
         <div class="section-title">
             <h2>سفر و کمپینگ آفرود</h2>
-            <p>همه چیز برای یک سفر ایمن و هیجان‌انگیز</p>
+            <p>راهنمای تجهیزات و آماده‌سازی سفرهای آفرودی</p>
         </div>
-        <div class="travel-grid">
-            <div class="travel-card" id="routes">
-                <div class="travel-card-icon">🗺️</div>
-                <h3>مسیرهای پیشنهادی</h3>
-                <p>بهترین مسیرهای آفرود ایران با راهنمای کامل:</p>
-                <ul>
-                    <li>جاده چالوس — مسیر آفرود جنگلی</li>
-                    <li>کویر مصر و ورزنه</li>
-                    <li>ارتفاعات دماوند و لار</li>
-                    <li>جنگل‌های گیلان و ماسال</li>
-                </ul>
-            </div>
-            <div class="travel-card" id="camping-gear">
-                <div class="travel-card-icon">🏕️</div>
-                <h3>تجهیزات کمپینگ</h3>
-                <p>لوازم ضروری برای سفر آفرود:</p>
-                <ul>
-                    <li>چادر و کیسه خواب ضدآب</li>
-                    <li>اجاق سفری و ظروف کمپینگ</li>
-                    <li>چراغ قوه و پاوربانک</li>
-                    <li>کیت کمک‌های اولیه</li>
-                </ul>
-            </div>
-            <div class="travel-card" id="safety">
-                <div class="travel-card-icon">🛡️</div>
-                <h3>نکات ایمنی سفر</h3>
-                <p>قبل از حرکت این نکات را جدی بگیرید:</p>
-                <ul>
-                    <li>بررسی لاستیک و ترمز</li>
-                    <li>همراه داشتن جک و آچار چرخ</li>
-                    <li>اطلاع به خانواده از مسیر</li>
-                    <li>همراه داشتن آب و غذای کافی</li>
-                </ul>
-            </div>
-            <div class="travel-card" id="rules">
-                <div class="travel-card-icon">📜</div>
-                <h3>قوانین آفرود</h3>
-                <p>رعایت این قوانین ضروری است:</p>
-                <ul>
-                    <li>عدم ورود به مناطق حفاظت‌شده</li>
-                    <li>استفاده از مسیرهای رسمی</li>
-                    <li>عدم تخریب پوشش گیاهی</li>
-                    <li>حمل زباله تا محل تخلیه</li>
-                </ul>
-            </div>
+        <div class="home-accordion-list">
+            <details><summary>تجهیزات سفر با خودرو</summary><p>وسایل کاربردی و ضروری برای آماده‌سازی خودرو و داشتن سفری مطمئن‌تر...</p><a class="more" href="/answers/travel-equipment.html">ادامه مطلب ←</a></details>
+            <details><summary>تجهیزات کمپینگ و آفرود</summary><p>راهنمای انتخاب چادر، کیسه‌خواب، روشنایی، وسایل پخت‌وپز و لوازم کمپینگ...</p><a class="more" href="/answers/camping-equipment.html">ادامه مطلب ←</a></details>
         </div>
     </div>
 </section>
