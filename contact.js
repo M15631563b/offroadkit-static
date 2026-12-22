@@ -1,7 +1,7 @@
 /* دکمه‌های شناور تماس + چت راهنما (بدون سرور) */
 (function () {
   // آیدی روبیکا را اینجا بنویسید (بدون @)، مثلاً: 'offroadkit'. خالی باشد دکمهٔ روبیکا نمایش داده نمی‌شود.
-  var CFG = { phone: '09117421218', wa: '989117421218', rubika: '' };
+  var CFG = { phone: '09117421218', wa: '989117421218', rubika: 'Offroadkit', bale: 'Offroadkit' };
 
   var css = '\
 .okc{position:fixed;left:14px;bottom:14px;z-index:9999;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl}\
@@ -53,8 +53,8 @@
       '<a class="okc-b okc-call" href="tel:' + CFG.phone + '">📞 تماس تلفنی</a>' +
       '<a class="okc-b okc-sms" href="sms:' + CFG.phone + '">✉️ پیامک</a>' +
       '<a class="okc-b okc-wa" href="https://wa.me/' + CFG.wa + '" target="_blank" rel="noopener">واتساپ</a>' +
-      '<a class="okc-b okc-rb" href="https://rubika.ir/" target="_blank" rel="noopener">روبیکا</a>' +
-      '<a class="okc-b okc-bale" href="https://ble.ir/" target="_blank" rel="noopener">بله</a>' +
+      '<a class="okc-b okc-rb" href="https://rubika.ir/Offroadkit" target="_blank" rel="noopener">روبیکا</a>' +
+      '<a class="okc-b okc-bale" href="https://ble.ir/Offroadkit" target="_blank" rel="noopener">بله</a>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
