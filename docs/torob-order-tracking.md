@@ -8,27 +8,17 @@
 
 `https://offroadkit.ir/torob/v1/orders`
 
-## ۱. ساخت پایگاه داده D1
+## ۱. پایگاه داده D1
 
-در Cloudflare Dashboard:
-1. وارد Workers & Pages → D1 شوید.
-2. یک دیتابیس با نام `offroadkit-orders` بسازید.
-3. فایل `schema/torob-orders.sql` را در بخش Console دیتابیس اجرا کنید.
+دیتابیس `offroadkit-orders` از قبل ساخته شده و جدول `orders` و ایندکس‌های موردنیاز با فایل `schema/torob-orders.sql` روی آن ایجاد شده‌اند. در صورت راه‌اندازی مجدد روی محیط دیگر، همین فایل را اجرا کنید:
 
-یا با Wrangler:
 ```sh
-npx wrangler d1 create offroadkit-orders
 npx wrangler d1 execute offroadkit-orders --remote --file=./schema/torob-orders.sql
 ```
 
 ## ۲. اتصال D1 به Worker
 
-در تنظیمات Worker با نام `calm-fire-6b99`، بخش Settings → Bindings:
-- نوع binding: D1 database
-- Variable name: `DB`
-- Database: `offroadkit-orders`
-
-پس از ساخت دیتابیس، اگر استقرار با Wrangler انجام می‌شود، شناسه واقعی دیتابیس را در بخش `d1_databases` فایل `wrangler.jsonc` وارد کنید. شناسه ساختگی یا placeholder نباید منتشر شود.
+فایل `wrangler.jsonc` اکنون binding با نام `DB` و شناسه دیتابیس موجود را تعریف می‌کند. در استقرار Cloudflare باید همین binding در Worker با نام `calm-fire-6b99` فعال باشد.
 
 ## ۳. تنظیم متغیر فعال‌سازی
 
@@ -49,7 +39,10 @@ npx wrangler d1 execute offroadkit-orders --remote --file=./schema/torob-orders.
 ## نکات پیاده‌سازی
 
 - شناسه کلیک ترب در cookie امن و HttpOnly با مهلت ۷ روز نگهداری می‌شود.
-- سفارش ابتدا با وضعیت داخلی `pending` ذخیره می‌شود؛ پس از تأیید پرداخت BitPay به `completed` تغییر می‌کند.
+- شناسه برگشتی `gateway-send` در ستون یکتای `payment_id` ذخیره می‌شود و callback با همین شناسه سفارش را پیدا می‌کند.
+- پاسخ تأیید BitPay باید علاوه بر `status=1`، مبلغ ریالی و `factorId` دقیقاً مطابق سفارش را برگرداند؛ در غیر این صورت سفارش تکمیل نمی‌شود.
+- callback تکراری برای همان تراکنش، نتیجه موفق قبلی را دوباره‌کاری نمی‌کند.
+- سفارش ابتدا با وضعیت داخلی `pending` ذخیره می‌شود؛ پس از تأیید کامل و تطبیق مبلغ/شماره فاکتور، به `completed` تغییر می‌کند.
 - فقط وضعیت‌های `completed` و `cancelled` در پاسخ ترب ارائه می‌شوند.
 - برای لغو سفارش باید همان رکورد در D1 به `cancelled` تغییر کند و `last_updated_timestamp` به‌روز شود. رابط لغو سفارش هنوز در این تغییر پیاده‌سازی نشده است.
 - هزینه ارسال در checkout فعلی عددی دریافت نمی‌کند؛ بنابراین `shipping_amount` در پاسخ ارسال نمی‌شود.
