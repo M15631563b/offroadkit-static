@@ -60,6 +60,13 @@
   document.body.appendChild(root);
 
   // اگر صفحه نوار ثابت پایین دارد، دکمه‌ها را بالاتر ببر
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!link || link.closest('.okc-links')) return;
+    e.preventDefault();
+    contactToggle.click();
+  }, true);
+
   var contactToggle = root.querySelector('.okc-contact-toggle');
   var contactLinks = root.querySelector('.okc-links');
   contactToggle.addEventListener('click', function () {
