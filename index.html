@@ -817,7 +817,21 @@
             .dropdown a:hover { background: #4a657d; color: #fff; }
             .hero h1 { font-size: 24px; }
         }
-    </style>
+    
+/* طراحی خلوت کارت محصولات: برچسب وضعیت بیرون از عکس و بدون پوشاندن محصول */
+.product-img.tall{height:250px;aspect-ratio:4/3;background:#f3f6f8;display:flex;align-items:center;justify-content:center;padding:8px}
+.product-img.tall img{position:static;width:100%;height:100%;object-fit:contain;object-position:center}
+.image-stamp{display:none!important}
+.product-info{padding:10px 14px 4px;text-align:center}
+.product-info h3{font-size:17px;color:#243746;margin:0 0 6px}
+.product-info p{display:none}
+.product-status{display:inline-block;font-size:13px;font-weight:800;border-radius:20px;padding:3px 12px;margin:2px 0 8px}
+.product-status.out{background:#c62828;color:#fff}
+.product-status.warranty{background:#39e75f;color:#12351d}
+.product-actions{padding:0 12px 14px}
+.product-actions .btn-desc{background:#3498db;color:#fff;border-radius:8px;padding:9px 14px;text-align:center;font-weight:700}
+@media(max-width:600px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-img.tall{height:190px;padding:5px}.product-info h3{font-size:14px}.product-status{font-size:11px;padding:3px 8px}.product-actions .btn-desc{font-size:13px;padding:8px 6px}}
+</style>
 </head>
 <body>
 <!-- ===== تاپ‌بار ===== -->
@@ -914,37 +928,26 @@
     <div class="container">
         <div class="section-title"><h2>محصولات</h2></div>
         <div class="products-grid three">
-            <div class="product-card">
-                <a href="/products/offroad-bumper.html" class="product-img tall"><img src="/images/offroad-bumper-1.webp" alt="سپر آفرود" width="800" height="800" loading="lazy"><span class="image-stamp out">اتمام موجودی</span></a>
-                <div class="product-info"><h3>سپر آفرود اختصاصی</h3><p>طراحی ویژه خودروهای آفرودی؛ در حال حاضر ناموجود است.</p></div>
-                <div class="product-actions">
-                    <a class="btn-desc" style="flex-basis:100%" href="/products/offroad-bumper.html">مشاهده جزئیات و وضعیت موجودی</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <a href="/products/custom-body-kit.html" class="product-img tall"><img src="/images/pajan-front-view.webp" alt="کیت بدنه اختصاصی پاژن" width="692" height="1536" loading="lazy" style="object-position:center 30%"><span class="image-stamp warranty">گارانتی آفرودکیت</span></a>
-                <div class="product-info"><h3>جلوپنجره و گارد دست‌ساز ABS</h3><p>طرح اختصاصی و قابل تغییر متناسب با خودرو یا باگی.</p></div>
-                <div class="product-info"><h3>موتور سفارشی آفرودکیت</h3><p>پلتفرم شرکتی ارتقایافته با بدنه و طراحی اختصاصی.</p></div>
-                <div class="product-info"><h3>کیت بدنه اختصاصی پاژن</h3><p>مجموعه قطعات بدنه با طراحی سفارشی، رنگ و نصب.</p></div>
-                <div class="product-actions">
-                    <a class="btn-desc" href="/products/custom-body-kit.html">توضیحات بیشتر... کلیک کنید</a>
-                    <a class="btn-order" href="/products/custom-body-kit.html#buy">افزودن سفارش ساخت</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <a href="/products/custom-motorcycle.html" class="product-img tall"><img src="/images/moto-side-view.webp" alt="موتور سفارشی آفرودکیت" width="1195" height="896" loading="lazy"><span class="image-stamp warranty">گارانتی آفرودکیت</span></a>
-                <div class="product-actions">
-                    <a class="btn-desc" href="/products/custom-motorcycle.html">توضیحات بیشتر... کلیک کنید</a>
-                    <a class="btn-order" href="/products/custom-motorcycle.html#buy">افزودن سفارش ساخت</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <a href="/products/abs-grille-guard.html" class="product-img tall"><img src="/images/abs-grille-bumper-1.webp" alt="جلوپنجره و گارد دست‌ساز ABS اختصاصی" width="1238" height="1271" loading="lazy"><span class="image-stamp warranty">گارانتی آفرودکیت</span></a>
-                <div class="product-actions">
-                    <a class="btn-desc" href="/products/abs-grille-guard.html">توضیحات بیشتر... کلیک کنید</a>
-                    <a class="btn-order" href="/products/abs-grille-guard.html#buy">افزودن سفارش ساخت</a>
-                </div>
-            </div>
+            <article class="product-card">
+                <a href="/products/offroad-bumper.html" class="product-img tall"><img src="/images/offroad-bumper-1.webp" alt="سپر آفرود اختصاصی" width="800" height="800" loading="lazy"></a>
+                <div class="product-info"><h3>سپر آفرود اختصاصی</h3><span class="product-status out">اتمام موجودی</span></div>
+                <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/offroad-bumper.html">مشاهده محصول</a></div>
+            </article>
+            <article class="product-card">
+                <a href="/products/custom-body-kit.html" class="product-img tall"><img src="/images/pajan-side-view.webp" alt="نمای کامل پاژن با نمونه نصب کیت بدنه اختصاصی" width="1536" height="691" loading="lazy"></a>
+                <div class="product-info"><h3>کیت بدنه سفارشی خودرو</h3><span class="product-status warranty">گارانتی آفرودکیت</span></div>
+                <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/custom-body-kit.html">مشاهده محصول و تصاویر</a></div>
+            </article>
+            <article class="product-card">
+                <a href="/products/custom-motorcycle.html" class="product-img tall"><img src="/images/moto-side-view.webp" alt="موتور سفارشی آفرودکیت" width="1195" height="896" loading="lazy"></a>
+                <div class="product-info"><h3>موتور سفارشی آفرودکیت</h3><span class="product-status warranty">گارانتی آفرودکیت</span></div>
+                <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/custom-motorcycle.html">مشاهده محصول</a></div>
+            </article>
+            <article class="product-card">
+                <a href="/products/abs-grille-guard.html" class="product-img tall"><img src="/images/abs-grille-bumper-1.webp" alt="جلوپنجره و گارد دست‌ساز ABS" width="1238" height="1271" loading="lazy"></a>
+                <div class="product-info"><h3>جلوپنجره و گارد ABS</h3><span class="product-status warranty">گارانتی آفرودکیت</span></div>
+                <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/abs-grille-guard.html">مشاهده محصول</a></div>
+            </article>
         </div>
     </div>
 </section>
