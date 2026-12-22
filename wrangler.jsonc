@@ -6,10 +6,7 @@
     "directory": "./",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/pay",
-      "/pay-callback",
-      "/order-create",
-      "/torob/v1/orders"
+      "/*"
     ]
   },
   "d1_databases": [
