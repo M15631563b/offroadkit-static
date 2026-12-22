@@ -5,6 +5,15 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/pay", "/pay-callback"]
-  }
+    "run_worker_first": [
+      "/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "offroadkit-orders",
+      "database_id": "6d8cd28e-0479-4307-ae70-93932b1efc90"
+    }
+  ]
 }
