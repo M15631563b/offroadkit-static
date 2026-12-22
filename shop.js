@@ -7,13 +7,13 @@
   //  stock: null  ← فقط ساخت سفارشی (۲ تا ۶ هفته)
   //  stock: 5     ← ۵ عدد آماده تحویل دارید
   //  stock: 2     ← موجودی کم (۳ عدد و کمتر): کادر «درخواست سفارش» باز می‌شود
-  //  stock: 0     ← تمام شده: فقط با تیک «درخواست سفارش» و نوشتن توضیحات ثبت می‌شود
+  //  stock: 0     ← ناموجود: خرید و درخواست سفارش غیرفعال است
   var LOW = 3;
   var PRODUCTS = [
-    { id: 'bumper-eco', stock: null, code: '1', name: 'سپر آفرود جلو (اقتصادی)', price: 35000000, groups: ['pickup', 'station', 'other'],
+    { id: 'bumper-eco', stock: 0, code: '1', name: 'سپر آفرود جلو (اقتصادی)', price: 35000000, groups: ['pickup', 'station', 'other'],
       page: '/products/offroad-bumper.html',
       desc: 'بدون سوراخکاری نصب می‌شود و هر زمان بخواهید می‌توانید سپر فابریک را برگردانید. ضربه‌گیر فنری دارد.' },
-    { id: 'bumper-pro', stock: null, code: '1', name: 'سپر آفرود جلو (حرفه‌ای)', price: 97000000, groups: ['pickup', 'station', 'other'],
+    { id: 'bumper-pro', stock: 0, code: '1', name: 'سپر آفرود جلو (حرفه‌ای)', price: 97000000, groups: ['pickup', 'station', 'other'],
       page: '/products/offroad-bumper.html',
       desc: 'بدون سوراخکاری نصب می‌شود و هر زمان بخواهید می‌توانید سپر فابریک را برگردانید. ضربه‌گیر فنری دارد.' },
     { id: 'hood', stock: null, code: '2', name: 'کاپوت (با هود)', price: 56000000, groups: ['pickup', 'station', 'other'],
@@ -175,6 +175,14 @@
     var pr = el('div', 'pr', fmt(p.price) + ' '); pr.appendChild(el('small', null, 'تومان'));
     b.appendChild(pr);
     b.appendChild(el('p', null, p.desc));
+    if (out) {
+      var soldPrice = el('div', 'pr', fmt(p.price) + ' ');
+      soldPrice.style.textDecoration = 'line-through';
+      soldPrice.appendChild(el('small', null, 'تومان'));
+      b.appendChild(soldPrice);
+      b.appendChild(el('p', null, 'این محصول ناموجود است؛ امکان خرید یا ثبت درخواست سفارش ساخت وجود ندارد.'));
+      return b;
+    }
 
     var col = select('رنگ', COLORS, 'انتخاب رنگ');
     var veh = select('خودرو', null, 'انتخاب خودرو', p.groups);
