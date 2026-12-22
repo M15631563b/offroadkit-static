@@ -222,7 +222,7 @@ async function handleCallback(request, env) {
   if (!env.BITPAY_API) return page('خطای تنظیمات', '<h1>تنظیمات درگاه در دسترس نیست</h1><p>برای بررسی پرداخت با پشتیبانی تماس بگیرید.</p>', 503);
   let order;
   try {
-    order = await env.DB.prepare('SELECT id, status, transaction_id FROM orders WHERE payment_id = ?').bind(String(id_get)).first();
+    order = await env.DB.prepare('SELECT id, status, transaction_id, order_value FROM orders WHERE payment_id = ?').bind(String(id_get)).first();
   } catch (e) {
     return page('خطای ثبت سفارش', '<h1>خواندن سفارش ممکن نشد</h1><p>برای بررسی پرداخت با پشتیبانی تماس بگیرید.</p>', 503);
   }
@@ -236,9 +236,14 @@ async function handleCallback(request, env) {
   } catch (e) { return fail('تایید پرداخت ممکن نشد. اگر مبلغ کم شده، با ما تماس بگیرید.'); }
   if (!r.ok) return fail('پاسخ تایید پرداخت از درگاه معتبر نبود.');
   const txt = (await r.text()).trim();
-  let ok = false;
-  try { const j = JSON.parse(txt); ok = Number(j.status) === 1; } catch (e) { ok = txt === '1'; }
-  if (!ok) return fail('پرداخت تایید نشد. اگر مبلغ از حساب شما کسر شده، تا ۷۲ ساعت برگشت می‌خورد.');
+  let verification = null;
+  try { verification = JSON.parse(txt); } catch (e) {}
+  const expectedAmount = Number(order.order_value) * 10;
+  const verified = verification &&
+    Number(verification.status) === 1 &&
+    Number(verification.amount) === expectedAmount &&
+    String(verification.factorId) === String(order.id);
+  if (!verified) return fail('تایید پرداخت یا تطبیق مبلغ و شماره سفارش انجام نشد. اگر مبلغ از حساب شما کسر شده، با پشتیبانی تماس بگیرید.');
   const now = new Date().toISOString();
   if (order.status === 'completed' && String(order.transaction_id || '') === String(trans_id)) {
     return page('پرداخت موفق', `<h1>✅ پرداخت موفق</h1><p>سفارش شما قبلاً ثبت نهایی شده است.</p><p>کد پیگیری: <b>${String(trans_id).replace(/[^0-9A-Za-z-]/g, '')}</b></p><a class="b" href="/">بازگشت به سایت</a>`);
