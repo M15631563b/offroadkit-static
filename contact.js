@@ -10,6 +10,7 @@
 .okc-b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:26px;padding:11px 16px;color:#fff;font:700 14px/1 Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}\
 .okc-b:focus-visible,.okc-p button:focus-visible,.okc-p input:focus-visible{outline:3px solid #f39c12;outline-offset:2px}\
 .okc-call{background:#2c3e50}.okc-wa{background:#25a244}.okc-rb{background:#7b3fe4}.okc-chat{background:#e67e22}.okc-cart{background:#e6007e}\
+.okc-links{display:none;flex-direction:column;gap:7px;padding:8px 0}.okc-links.open{display:flex}.okc-links .okc-b{justify-content:center;min-width:170px}.okc-sms{background:#52616b}.okc-rb{background:#7044bd}.okc-bale{background:#1688c9}\
 .okc-cart.okc-pulse{animation:okcCartPulse 1.4s ease-in-out 2}\
 @keyframes okcCartPulse{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.25);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(230,0,126,.35),0 3px 10px rgba(0,0,0,.25);transform:scale(1.08)}}\
 .okc-badge{background:#fff;color:#27ae60;border-radius:10px;min-width:18px;height:18px;padding:0 5px;font:700 11px/18px Vazirmatn,Tahoma,sans-serif;text-align:center}\
@@ -46,14 +47,26 @@
     '</div>' +
     '<div class="okc-fab">' +
       '<a class="okc-b okc-cart" href="/cart.html">🛒 سبد خرید<span class="okc-badge" style="display:none"></span></a>' +
-      '<a class="okc-b okc-call" href="tel:' + CFG.phone + '">📞 تماس</a>' +
-      '<a class="okc-b okc-wa" href="https://wa.me/' + CFG.wa + '" target="_blank" rel="noopener">💬 واتساپ</a>' +
-      (CFG.rubika ? '<a class="okc-b okc-rb" href="https://rubika.ir/' + CFG.rubika + '" target="_blank" rel="noopener">روبیکا</a>' : '') +
-      '<button type="button" class="okc-b okc-chat">🗨️ چت</button>' +
+      '<button type="button" class="okc-b okc-chat">🗨️ چت راهنما</button>' +
+      '<button type="button" class="okc-b okc-call okc-contact-toggle" aria-expanded="false">راه‌های ارتباط با ما</button>' +
+      '<div class="okc-links" aria-label="انتخاب راه ارتباط">' +
+      '<a class="okc-b okc-call" href="tel:' + CFG.phone + '">📞 تماس تلفنی</a>' +
+      '<a class="okc-b okc-sms" href="sms:' + CFG.phone + '">✉️ پیامک</a>' +
+      '<a class="okc-b okc-wa" href="https://wa.me/' + CFG.wa + '" target="_blank" rel="noopener">واتساپ</a>' +
+      '<a class="okc-b okc-rb" href="https://rubika.ir/" target="_blank" rel="noopener">روبیکا</a>' +
+      '<a class="okc-b okc-bale" href="https://ble.ir/" target="_blank" rel="noopener">بله</a>' +
+      '</div>' +
     '</div>';
   document.body.appendChild(root);
 
   // اگر صفحه نوار ثابت پایین دارد، دکمه‌ها را بالاتر ببر
+  var contactToggle = root.querySelector('.okc-contact-toggle');
+  var contactLinks = root.querySelector('.okc-links');
+  contactToggle.addEventListener('click', function () {
+    var open = contactLinks.classList.toggle('open');
+    contactToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
   var bar = document.querySelector('.bar');
   if (bar) root.style.bottom = (bar.offsetHeight + 14) + 'px';
 
