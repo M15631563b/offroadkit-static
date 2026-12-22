@@ -159,11 +159,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var ls = S.lines();
     if(!ls.length){ err.textContent = 'سبد خرید خالی است.'; return; }
     if(form0.querySelector('[name="botcheck"]').value) return;
-    var btn = $('goPay'); btn.disabled = true; btn.textContent = 'در حال انتقال به درگاه...';
-    var itemsParam = S.load().map(function(c){ return c.id + ':' + c.q; }).join(',');
-    var q = new URLSearchParams({ items: itemsParam, desc: 'سفارش آفرودکیت' });
+    var btn = $('goPay'); btn.disabled = true; btn.textContent = 'در حال ثبت امن سفارش...';
+    var customer = {};
+    savedFields.forEach(function(n){ var f = form0.querySelector('[name="'+n+'"]'); customer[n] = f ? f.value.trim() : ''; });
+    var payload = { customer: customer, items: S.load().map(function(c){ return { id:c.id, q:c.q, color:c.color, veh:c.veh, note:c.note, req:c.req }; }) };
     sendInvoiceEmail(form0, $('f-items').value, fmt(+$('f-total').value)).then(function(){
-      location.href = '/pay?' + q.toString();
+      return fetch('/order-create', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    }).then(function(res){
+      return res.json().then(function(data){ if(!res.ok || !data.success || !data.order_id) throw new Error('ثبت سفارش انجام نشد.'); return data; });
+    }).then(function(data){
+      location.href = '/pay?order_id=' + encodeURIComponent(data.order_id);
+    }).catch(function(error){
+      err.textContent = error.message || 'ثبت سفارش انجام نشد. دوباره تلاش کنید.';
+      btn.disabled = false; btn.textContent = 'ثبت و رفتن به درگاه پرداخت';
     });
   });
 
