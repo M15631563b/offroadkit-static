@@ -612,6 +612,13 @@
         .review-status.ok { color: #27ae60; }
         .review-status.err { color: #c0392b; }
 
+        .review-add-accordion{margin-top:14px;background:#f8fafc;border:1px solid #dfe5ea;border-radius:9px;padding:12px 14px}
+        .review-add-accordion summary{cursor:pointer;font-weight:700;color:#2c3e50;list-style:none}
+        .review-add-accordion summary::-webkit-details-marker{display:none}
+        .review-add-accordion summary:after{content:"＋";float:left;color:#e67e22;font-size:19px}
+        .review-add-accordion[open] summary:after{content:"−"}
+        .review-add-accordion label{margin-top:12px}
+        .blog-accordion-list{max-width:900px}
         /* ===== FAQ ===== */
         details {
             background: #fff;
@@ -1016,34 +1023,22 @@
             <h2>آخرین مقالات</h2>
             <p>راهنما و نکات تخصصی آفرود</p>
         </div>
-        <div class="blog-grid">
-            <article class="blog-card">
-                <div class="blog-img">📖</div>
-                <div class="blog-content">
-                    <div class="blog-date">۱۴۰۴/۰۸/۱۵</div>
-                    <h3>راهنمای کامل نصب کیت گلگیر پاژن</h3>
-                    <p>نصب صحیح کیت گلگیر باعث بهبود عملکرد و ظاهر خودروی شما می‌شود. در این مقاله مراحل نصب را گام‌به‌گام یاد می‌گیرید...</p>
-                    <a href="#" class="read-more">ادامه مطلب ←</a>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-img">🗺️</div>
-                <div class="blog-content">
-                    <div class="blog-date">۱۴۰۴/۰۸/۱۰</div>
-                    <h3>بهترین مسیرهای آفرود شمال ایران</h3>
-                    <p>جنگل‌های گیلان و مازندران مسیرهای بی‌نظیری برای آفرود دارند. در این مقاله ۵ مسیر برتر را معرفی می‌کنیم...</p>
-                    <a href="#" class="read-more">ادامه مطلب ←</a>
-                </div>
-            </article>
-            <article class="blog-card">
-                <div class="blog-img">⛺</div>
-                <div class="blog-content">
-                    <div class="blog-date">۱۴۰۴/۰۸/۰۵</div>
-                    <h3>چک‌لیست کامل تجهیزات کمپینگ آفرود</h3>
-                    <p>قبل از هر سفر آفرود این چک‌لیست را مرور کنید تا سفر بدون مشکل و ایمنی داشته باشید...</p>
-                    <a href="#" class="read-more">ادامه مطلب ←</a>
-                </div>
-            </article>
+        <div class="home-accordion-list blog-accordion-list">
+            <details>
+                <summary>راهنمای کامل نصب کیت گلگیر پاژن</summary>
+                <p>آشنایی با آماده‌سازی بدنه، تنظیم و هم‌راستاسازی قطعات و نکات مهم نصب کیت گلگیر پاژن.</p>
+                <a class="more" href="/answers/custom-fenders.html">مطالعه جزئیات بیشتر ←</a>
+            </details>
+            <details>
+                <summary>بهترین مسیرهای آفرود شمال ایران</summary>
+                <p>معرفی مسیرهای جنگلی و طبیعت‌گردی شمال، همراه با نکات انتخاب مسیر و آمادگی خودرو پیش از حرکت.</p>
+                <a class="more" href="/answers/travel-equipment.html">مطالعه جزئیات بیشتر ←</a>
+            </details>
+            <details>
+                <summary>چک‌لیست کامل تجهیزات کمپینگ آفرود</summary>
+                <p>مرور وسایل ضروری خواب، روشنایی، پخت‌وپز و ایمنی برای یک شب‌مانی مطمئن در طبیعت.</p>
+                <a class="more" href="/answers/camping-equipment.html">مطالعه جزئیات بیشتر ←</a>
+            </details>
         </div>
     </div>
 </section>
@@ -1070,9 +1065,10 @@
             <p class="review-empty">هنوز نظری ثبت نشده است. اولین نظر را شما بنویسید.</p>
         </div>
 
-        <form class="review-form" id="review-form" name="reviews" action="mailto:info@offroadkit.ir?subject=%D9%86%D8%B8%D8%B1%20%D9%85%D8%B4%D8%AA%D8%B1%DB%8C%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D8%A2%D9%81%D8%B1%D9%88%D8%AF%DA%A9%DB%8C%D8%AA" method="post" enctype="text/plain">
-            <h3>ثبت نظر</h3>
+        <div class="review-form" name="reviews" action="mailto:info@offroadkit.ir?subject=%D9%86%D8%B8%D8%B1%20%D9%85%D8%B4%D8%AA%D8%B1%DB%8C%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D8%A2%D9%81%D8%B1%D9%88%D8%AF%DA%A9%DB%8C%D8%AA" method="post" enctype="text/plain">
             <p class="review-reward">🎁 با ثبت نظر سازنده دربارهٔ هر خرید، پس از بررسی و تأیید نظر، کد تخفیف ۱٬۰۰۰٬۰۰۰ تومانی برای خرید بعدی از طریق پیامک برای شما ارسال می‌شود.</p>
+            <details class="review-add-accordion">
+                <summary>افزودن نظر و مشخصات</summary>
             <input type="hidden" name="form-name" value="reviews">
             <p class="hp"><label>این فیلد را خالی بگذارید <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
@@ -1100,8 +1096,9 @@
 
             <button type="submit" class="btn btn-primary">ارسال نظر</button>
             <p class="review-note">نظر شما پس از بررسی در سایت نمایش داده می‌شود.</p>
+            </details>
             <p class="review-status" id="review-status" role="status" aria-live="polite"></p>
-        </form>
+        </div>
     </div>
 </section>
 
@@ -1319,7 +1316,6 @@
 
 <script src="/shop.js" defer></script>
 <script src="/boost.js" defer></script>
-<script src="/feedback.js" defer></script>
 <script src="/contact.js" defer></script>
 
 <script>
