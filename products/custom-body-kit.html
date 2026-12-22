@@ -58,8 +58,8 @@ footer{margin-top:24px;background:#1a252f;color:#e8eef3;padding:18px 0;text-alig
 </section>
 <section class="gallery" aria-label="تصاویر نمونه نصب کیت بدنه" data-gallery>
  <div class="stage">
-  <img src="/images/pajan-side-view.webp" width="1536" height="691" alt="نمای کامل کناری پاژن با نمونه نصب کیت بدنه اختصاصی" fetchpriority="high">
-  <span class="counter" aria-live="polite">۱ / ۴</span>
+  <img src="/images/ResizedImage_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B2-%DB%B2%DB%B2_%DB%B1%DB%B5-%DB%B0%DB%B1-%DB%B3%DB%B6_5193[1].webp" width="1536" height="1152" alt="تصویر اول نمونه نصب کیت کامل بدنه" fetchpriority="high">
+  <span class="counter" aria-live="polite">۱ / ۶</span>
   <button class="arrow prev" type="button" aria-label="تصویر قبلی">›</button>
   <button class="arrow next" type="button" aria-label="تصویر بعدی">‹</button>
  </div>
@@ -96,11 +96,12 @@ footer{margin-top:24px;background:#1a252f;color:#e8eef3;padding:18px 0;text-alig
 (function(){
  const root=document.querySelector('[data-gallery]');if(!root)return;
  const slides=[
+  {src:'/images/ResizedImage_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B2-%DB%B2%DB%B2_%DB%B1%DB%B5-%DB%B0%DB%B1-%DB%B3%DB%B6_5193[1].webp',alt:'تصویر اول نمونه نصب کیت کامل بدنه'},
+  {src:'/images/ResizedImage_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B2-%DB%B2%DB%B2_%DB%B1%DB%B5-%DB%B0%DB%B1-%DB%B3%DB%B6_7151[2].webp',alt:'تصویر دوم نمونه نصب کیت کامل بدنه'},
   {src:'/images/pajan-side-view.webp',alt:'نمای کامل کناری پاژن با نمونه نصب کیت بدنه'},
   {src:'/images/pajan-front-view.webp',alt:'نمای جلوی پاژن با کیت بدنه اختصاصی'},
   {src:'/images/pajan-garage-front.webp',alt:'نمای روبروی پاژن در کارگاه'},
-  {src:'/images/pajan-outdoor-front.webp',alt:'نمای روبروی پاژن در فضای باز'},
-  
+  {src:'/images/pajan-outdoor-front.webp',alt:'نمای روبروی پاژن در فضای باز'}
  ];
  const img=root.querySelector('img'),counter=root.querySelector('.counter'),stage=root.querySelector('.stage');let n=0,x=0;
  function show(k){n=(k+slides.length)%slides.length;img.src=slides[n].src;img.alt=slides[n].alt;counter.textContent=(n+1).toLocaleString('fa-IR')+' / '+slides.length.toLocaleString('fa-IR');}
