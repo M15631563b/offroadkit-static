@@ -268,6 +268,24 @@ const LANDING_PAGE = "<!doctype html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n<
 const HOMEKIT_PAGE = "<!doctype html><html lang=\"fa\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>HomeKit | در حال آماده‌سازی</title><meta name=\"robots\" content=\"noindex,nofollow\"><link rel=\"canonical\" href=\"https://offroadkit.ir/homekit/\"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e9eaf0;color:#292938;font-family:Tahoma,Arial,sans-serif;padding:20px;box-sizing:border-box}main{max-width:520px;text-align:center;background:#ffffffed;border:1px solid white;border-radius:22px;padding:32px;box-shadow:0 12px 35px #34334b18}h1{font-size:26px}p{line-height:2;color:#666}a{display:inline-block;margin-top:12px;padding:10px 22px;background:#8872ba;color:white;border-radius:10px;text-decoration:none}</style></head><body><main><h1>HomeKit</h1><p>فروشگاه لوازم و اکسسوری خانه و محل کار در حال آماده‌سازی است.</p><a href=\"/\">بازگشت به انتخاب فروشگاه</a></main></body></html>";
 const SITEMAP_XML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://offroadkit.ir/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>\n  <url><loc>https://offroadkit.ir/offroad/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>\n  <url><loc>https://offroadkit.ir/products/offroad-bumper.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>\n  <url><loc>https://offroadkit.ir/products/custom-body-kit.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>\n  <url><loc>https://offroadkit.ir/products/custom-motorcycle.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>\n  <url><loc>https://offroadkit.ir/cart.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>\n  <url><loc>https://offroadkit.ir/return-policy.html</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>\n  <url><loc>https://offroadkit.ir/answers/custom-body.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/kit-parts.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/pricing.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/warranty.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/order.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/reviews-discount.html</loc><priority>0.5</priority></url>\n  <url><loc>https://offroadkit.ir/answers/sedan-body-kit.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/custom-fenders.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/pickup-body-kit.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/sport-body-design.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/travel-equipment.html</loc><priority>0.6</priority></url>\n  <url><loc>https://offroadkit.ir/answers/camping-equipment.html</loc><priority>0.6</priority></url>\n</urlset>\n";
 const BITPAY_BADGE = '<div class="bitpay-footer-badge" style="display:flex;justify-content:center;align-items:center;margin:14px auto 0;padding:8px 12px;width:max-content;max-width:100%;background:#fff;border-radius:8px"><a href="https://bitpay.ir/certificate-225359-offroadkit.ir" target="_blank" rel="noopener noreferrer" aria-label="گواهی اعتماد بیت‌پی"><img src="https://bitpay.ir/theme/public/images/trusted-logo.svg" alt="گواهی اعتماد بیت‌پی" style="display:block;width:auto;height:42px;max-width:100%"/></a></div>';
+const TRUST_BLOCK = "<div class=\"enamad-seal\" style=\"margin:14px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px\">\n                <div class=\"trust-seals-row\" style=\"display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;width:100%\">\n                    <span style=\"display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:112px;height:76px;background:#fff;padding:6px;border-radius:8px;line-height:0;overflow:hidden\"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9181562&Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9181562&Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI' alt='نماد اعتماد الکترونیکی آفرودکیت' style='cursor:pointer;max-width:100%;max-height:100%;object-fit:contain' code='Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI'></a></span>\n                </div>\n                <a href=\"https://torobpay.com/pay/22395969?order_journey_source=qr_code\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"پرداخت از طریق ترب‌پی در ۴ قسط\" style=\"display:inline-flex;align-items:center;justify-content:center;gap:9px;width:220px;max-width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #b8d9c2;border-radius:9px;background:#eff9f1;color:#075a32;line-height:1.45;text-decoration:none\"><img src=\"/images/torobpay-qr.png\" alt=\"کد QR پرداخت ترب‌پی\" width=\"64\" height=\"64\" style=\"width:64px;height:64px;flex:0 0 64px;object-fit:contain\"><span style=\"display:flex;flex-direction:column;font-weight:900;font-size:17px;white-space:nowrap\">ترب‌پی<small style=\"font-size:11px;font-weight:700\">پرداخت در ۴ قسط</small></span></a>\n            </div>";
+
+function replaceDivByClass(html, className, replacement) {
+  const opening = new RegExp("<div\\b(?=[^>]*\\bclass=[\"'][^\"']*\\b" + className + "\\b[^\"']*[\"'])[^>]*>", "i");
+  const match = opening.exec(html);
+  if (!match) return html;
+  const tokens = new RegExp("<\\/?div\\b[^>]*>", "gi");
+  tokens.lastIndex = match.index;
+  let depth = 0;
+  let token;
+  while ((token = tokens.exec(html))) {
+    if (token[0].startsWith('</')) depth--;
+    else if (!token[0].endsWith('/>')) depth++;
+    if (depth === 0) return html.slice(0, match.index) + replacement + html.slice(tokens.lastIndex);
+  }
+  return html;
+}
+
 
 function withTorobCookie(response, url) {
   const clid = url.searchParams.get('torob_clid');
@@ -298,8 +316,11 @@ export default {
       let html = await assetResponse.text();
       html = html.replace('href="https://offroadkit.ir/"','href="https://offroadkit.ir/offroad/"');
       html = html.replace('content="https://offroadkit.ir/"','content="https://offroadkit.ir/offroad/"');
-      html = html.replace('<span style="display:inline-block;background:#fff;padding:6px;border-radius:8px;line-height:0"><a href="https://bitpay.ir/certificate-225359-offroadkit.ir" target="_blank"><img src="https://bitpay.ir/theme/public/images/trusted-logo.svg" alt="نماد اعتماد بیت پی" style="cursor:pointer;height:42px"/></a></span>', '');
-      html = html.replace('© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.', '© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.' + BITPAY_BADGE);
+      html = html.replace(/<meta name="enamad" content="[^"]*"\s*\/?>/i, '<meta name="enamad" content="9181562"/>');
+      html = replaceDivByClass(html, 'enamad-seal', TRUST_BLOCK);
+      if (!html.includes('class="bitpay-footer-badge"')) {
+        html = html.replace('© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.', '© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.' + BITPAY_BADGE);
+      }
       return withTorobCookie(new Response(html, { status: assetResponse.status, headers: assetResponse.headers }), url);
     }
     if (pathname === '/homekit') return Response.redirect(url.origin + '/homekit/', 301);
