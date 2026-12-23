@@ -271,11 +271,10 @@ const BITPAY_BADGE = '<div class="bitpay-footer-badge" style="display:flex;justi
 const TRUST_BLOCK = "<div class=\"enamad-seal\" style=\"margin:14px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px\">\n                <div class=\"trust-seals-row\" style=\"display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;width:100%\">\n                    <span style=\"display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:112px;height:76px;background:#fff;padding:6px;border-radius:8px;line-height:0;overflow:hidden\"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9181562&Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9181562&Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI' alt='نماد اعتماد الکترونیکی آفرودکیت' style='cursor:pointer;max-width:100%;max-height:100%;object-fit:contain' code='Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI'></a></span>\n                </div>\n                <a href=\"https://torobpay.com/pay/22395969?order_journey_source=qr_code\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"پرداخت از طریق ترب‌پی در ۴ قسط\" style=\"display:inline-flex;align-items:center;justify-content:center;gap:9px;width:220px;max-width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #b8d9c2;border-radius:9px;background:#eff9f1;color:#075a32;line-height:1.45;text-decoration:none\"><img src=\"/images/torobpay-qr.png\" alt=\"کد QR پرداخت ترب‌پی\" width=\"64\" height=\"64\" style=\"width:64px;height:64px;flex:0 0 64px;object-fit:contain\"><span style=\"display:flex;flex-direction:column;font-weight:900;font-size:17px;white-space:nowrap\">ترب‌پی<small style=\"font-size:11px;font-weight:700\">پرداخت در ۴ قسط</small></span></a>\n            </div>";
 
 function replaceDivByClass(html, className, replacement) {
-  const escaped = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const opening = new RegExp('<div\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\b' + escaped + '\\b[^"\\']*["\\'])[^>]*>', 'i');
+  const opening = new RegExp("<div\\b(?=[^>]*\\bclass=[\"'][^\"']*\\b" + className + "\\b[^\"']*[\"'])[^>]*>", "i");
   const match = opening.exec(html);
   if (!match) return html;
-  const tokens = new RegExp('<\\/?div\\b[^>]*>', 'gi');
+  const tokens = new RegExp("<\\/?div\\b[^>]*>", "gi");
   tokens.lastIndex = match.index;
   let depth = 0;
   let token;
