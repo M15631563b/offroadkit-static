@@ -4,7 +4,7 @@
 
 - `/homekit/` — HomeKit storefront landing page.
 - `/homekit/product/car-key-holder.html` — product detail and inquiry page for the two key-holder designs.
-- Product photos remain in the shared static image directory under `/images/`.
+- Product photo slots are intentionally placeholders until the two approved HomeKit product photos are added. Existing `/images/ResizedImage_...` files were inspected and found to be OffroadKit vehicle photos, so they are not used in HomeKit.
 - The Worker redirects `/homekit` to `/homekit/` and serves the actual static HomeKit page from the `ASSETS` binding. The product detail URL is served by the normal static asset fallback.
 - Both HomeKit URLs are included in the Worker-generated sitemap.
 
@@ -22,7 +22,7 @@ Do not use a generic mockup as a substitute for the supplied product photos.
 
 - HomeKit route and static page structure.
 - Product detail page with two separate model cards and WhatsApp inquiry links.\n- OffroadKit checkout now applies server-side checks for required customer fields, email, phone, postal code, allowed shipping methods and request size; product prices continue to be calculated from the server-side price table.
-- Product image references and alt text.
+- Separate photo slots for the two product variants; no unrelated OffroadKit image is displayed.
 - Canonical URLs and Persian RTL metadata.
 - Sitemap entries for the HomeKit landing and product page.
 - Worker route that serves the maintained static HomeKit page rather than the old temporary no-index placeholder.
@@ -45,7 +45,7 @@ Do not use a generic mockup as a substitute for the supplied product photos.
 ## Acceptance checks
 
 - [ ] `/homekit/` returns the HomeKit landing page, not the temporary placeholder.
-- [ ] The HomeKit product page displays two different supplied photos.
+- [ ] The two correct HomeKit product photos are uploaded and displayed separately after user confirmation.
 - [ ] Both image URLs return successful responses.
 - [ ] HomeKit pages appear in `/sitemap.xml`.
 - [ ] OffroadKit homepage, product pages, cart and payment routes are unchanged.
