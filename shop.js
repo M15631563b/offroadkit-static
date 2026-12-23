@@ -172,14 +172,19 @@
     b.appendChild(tag);
     b.appendChild(el('h3', null, p.name));
     b.appendChild(el('div', 'code', 'کد محصول: ' + fmt(p.code)));
-    var pr = el('div', 'pr', fmt(p.price) + ' '); pr.appendChild(el('small', null, 'تومان'));
-    b.appendChild(pr);
+    var hidePrice = p.id === 'bumper-eco' || p.id === 'bumper-pro';
+    if (!hidePrice) {
+      var pr = el('div', 'pr', fmt(p.price) + ' '); pr.appendChild(el('small', null, 'تومان'));
+      b.appendChild(pr);
+    }
     b.appendChild(el('p', null, p.desc));
     if (out) {
-      var soldPrice = el('div', 'pr', fmt(p.price) + ' ');
-      soldPrice.style.textDecoration = 'line-through';
-      soldPrice.appendChild(el('small', null, 'تومان'));
-      b.appendChild(soldPrice);
+      if (!hidePrice) {
+        var soldPrice = el('div', 'pr', fmt(p.price) + ' ');
+        soldPrice.style.textDecoration = 'line-through';
+        soldPrice.appendChild(el('small', null, 'تومان'));
+        b.appendChild(soldPrice);
+      }
       b.appendChild(el('p', null, 'این محصول ناموجود است؛ امکان خرید یا ثبت درخواست سفارش ساخت وجود ندارد.'));
       return b;
     }
