@@ -287,8 +287,12 @@ export default {
     if (pathname === '/offroad') return Response.redirect(url.origin + '/offroad/', 301);
     if (pathname === '/offroad/' || pathname === '/offroad/index.html') {
       const assetUrl = new URL(request.url);
-      assetUrl.pathname = '/index.html';
-      const assetResponse = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET', headers: request.headers }));
+      assetUrl.pathname = '/offroad/index.html';
+      let assetResponse = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET', headers: request.headers }));
+      if (!assetResponse.ok) {
+        assetUrl.pathname = '/index.html';
+        assetResponse = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET', headers: request.headers }));
+      }
       if (!assetResponse.ok) return assetResponse;
       let html = await assetResponse.text();
       html = html.replace('href="https://offroadkit.ir/"','href="https://offroadkit.ir/offroad/"');
