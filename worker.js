@@ -298,7 +298,7 @@ export default {
       let html = await assetResponse.text();
       html = html.replace('href="https://offroadkit.ir/"','href="https://offroadkit.ir/offroad/"');
       html = html.replace('content="https://offroadkit.ir/"','content="https://offroadkit.ir/offroad/"');
-      html = html.replace(/<span\\b[^>]*>\\s*<a\\b[^>]*href=["']https:\\/\\/bitpay\\.ir\\/certificate-225359-offroadkit\\.ir["'][\\s\\S]*?<\\/a>\\s*<\\/span>/, '');
+      html = html.replace('<span style="display:inline-block;background:#fff;padding:6px;border-radius:8px;line-height:0"><a href="https://bitpay.ir/certificate-225359-offroadkit.ir" target="_blank"><img src="https://bitpay.ir/theme/public/images/trusted-logo.svg" alt="نماد اعتماد بیت پی" style="cursor:pointer;height:42px"/></a></span>', '');
       html = html.replace('© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.', '© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.' + BITPAY_BADGE);
       return withTorobCookie(new Response(html, { status: assetResponse.status, headers: assetResponse.headers }), url);
     }
