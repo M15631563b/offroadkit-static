@@ -92,13 +92,27 @@ async function verifyTorobToken(request) {
 
 async function handleOrderCreate(request, env) {
   if (!env.DB) return json({ success: false, error: 'order_storage_unavailable' }, 503);
+  const contentLength = Number(request.headers.get('Content-Length') || 0);
+  if (contentLength > 32768) return json({ success: false, error: 'request_too_large' }, 413);
   let input;
   try { input = await request.json(); } catch (e) { return json({ success: false, error: 'invalid_json' }, 400); }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return json({ success: false, error: 'invalid_payload' }, 400);
   const items = Array.isArray(input.items) ? input.items : [];
-  const customer = input.customer && typeof input.customer === 'object' ? input.customer : {};
+  const customer = input.customer && typeof input.customer === 'object' && !Array.isArray(input.customer) ? input.customer : {};
   if (!items.length || items.length > 30) return json({ success: false, error: 'invalid_items' }, 400);
-  const phone = String(customer.phone || '').replace(/[\s()-]/g, '');
-  if (!/^09\d{9}$/.test(phone)) return json({ success: false, error: 'invalid_phone' }, 400);
+  const phone = String(customer.phone || '').replace(/[\\s()-]/g, '');
+  const email = String(customer.email || '').trim();
+  const postal = String(customer.postal || '').replace(/\\s/g, '');
+  const requiredCustomerFields = ['name', 'province', 'city', 'address', 'shipping', 'car'];
+  if (requiredCustomerFields.some(key => !String(customer[key] || '').trim())) {
+    return json({ success: false, error: 'incomplete_customer' }, 400);
+  }
+  if (!/^09\\d{9}$/.test(phone)) return json({ success: false, error: 'invalid_phone' }, 400);
+  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ success: false, error: 'invalid_email' }, 400);
+  if (!/^\\d{10}$/.test(postal)) return json({ success: false, error: 'invalid_postal_code' }, 400);
+  if (!['پست', 'تیپاکس', 'باربری', 'تحویل حضوری در کارگاه'].includes(String(customer.shipping).trim())) {
+    return json({ success: false, error: 'invalid_shipping_method' }, 400);
+  }
   let orderValue = 0;
   const products = [];
   const normalizedItems = [];
