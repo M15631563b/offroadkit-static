@@ -21,7 +21,7 @@ Do not use a generic mockup as a substitute for the supplied product photos.
 ## What is ready in the repository
 
 - HomeKit route and static page structure.
-- Product detail page with two separate model cards and WhatsApp inquiry links.
+- Product detail page with two separate model cards and WhatsApp inquiry links.\n- OffroadKit checkout now applies server-side checks for required customer fields, email, phone, postal code, allowed shipping methods and request size; product prices continue to be calculated from the server-side price table.
 - Product image references and alt text.
 - Canonical URLs and Persian RTL metadata.
 - Sitemap entries for the HomeKit landing and product page.
