@@ -92,10 +92,11 @@ async function verifyTorobToken(request) {
 
 async function handleOrderCreate(request, env) {
   if (!env.DB) return json({ success: false, error: 'order_storage_unavailable' }, 503);
-  const contentLength = Number(request.headers.get('Content-Length') || 0);
-  if (contentLength > 32768) return json({ success: false, error: 'request_too_large' }, 413);
+  let rawBody;
+  try { rawBody = await request.text(); } catch (e) { return json({ success: false, error: 'invalid_json' }, 400); }
+  if (new TextEncoder().encode(rawBody).byteLength > 32768) return json({ success: false, error: 'request_too_large' }, 413);
   let input;
-  try { input = await request.json(); } catch (e) { return json({ success: false, error: 'invalid_json' }, 400); }
+  try { input = JSON.parse(rawBody); } catch (e) { return json({ success: false, error: 'invalid_json' }, 400); }
   if (!input || typeof input !== 'object' || Array.isArray(input)) return json({ success: false, error: 'invalid_payload' }, 400);
   const items = Array.isArray(input.items) ? input.items : [];
   const customer = input.customer && typeof input.customer === 'object' && !Array.isArray(input.customer) ? input.customer : {};
