@@ -345,6 +345,12 @@ export default {
     }
     if (pathname === '/pay') return handlePay(request, env);
     if (pathname === '/pay-callback') return handleCallback(request, env);
+    if (pathname === '/products/offroad-bumper') {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/products/offroad-bumper.html';
+      const assetResponse = await env.ASSETS.fetch(new Request(assetUrl, request));
+      return withTorobCookie(assetResponse, url);
+    }
     const assetResponse = await env.ASSETS.fetch(request);
     return withTorobCookie(assetResponse, url);
   },
