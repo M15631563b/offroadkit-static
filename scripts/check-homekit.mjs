@@ -25,6 +25,6 @@ assert.match(worker, /pathname === '\/homekit\/'[\s\S]*?env\.ASSETS\.fetch/);
 assert.match(worker, /https:\/\/offroadkit\.ir\/homekit\//);
 assert.match(worker, /https:\/\/offroadkit\.ir\/homekit\/product\/car-key-holder\.html/);
 assert.match(product, /قیمت پیشنهادی آزمایشی/);
-assert.match(product, /قیمت قطعی فروش محسوب نمی‌شوند/);
+assert.match(product, /قیمت قطعی فروش محسوب نمی‌شوند/);\nassert.match(worker, /request_too_large/);\nassert.match(worker, /invalid_email/);\nassert.match(worker, /invalid_postal_code/);\nassert.match(worker, /invalid_shipping_method/);\nassert.match(worker, /PRICES\\[id\\]/);
 
 console.log('HomeKit repository checks passed.');
