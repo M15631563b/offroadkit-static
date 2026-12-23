@@ -20,7 +20,7 @@ The presence of a D1 binding in `wrangler.jsonc` is configuration in source cont
 
 ## Development
 
-Before publishing changes, verify:
+Run the static HomeKit integrity check from the repository root:\n\n```sh\nnode scripts/check-homekit.mjs\n```\n\nBefore publishing changes, verify:
 1. `/homekit/` serves `homekit/index.html` through the Worker asset binding.
 2. Both product photos load independently on the HomeKit product page.
 3. `/homekit/product/car-key-holder.html` is included in `/sitemap.xml`.
