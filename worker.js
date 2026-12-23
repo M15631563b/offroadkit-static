@@ -275,13 +275,13 @@ function replaceDivByClass(html, className, replacement) {
   const opening = new RegExp('<div\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\b' + escaped + '\\b[^"\\']*["\\'])[^>]*>', 'i');
   const match = opening.exec(html);
   if (!match) return html;
-  const tokens = /<\\/?div\\b[^>]*>/gi;
+  const tokens = new RegExp('<\\/?div\\b[^>]*>', 'gi');
   tokens.lastIndex = match.index;
   let depth = 0;
   let token;
   while ((token = tokens.exec(html))) {
-    if (/^<\\//.test(token[0])) depth--;
-    else if (!/\\/\\s*>$/.test(token[0])) depth++;
+    if (token[0].startsWith('</')) depth--;
+    else if (!token[0].endsWith('/>')) depth++;
     if (depth === 0) return html.slice(0, match.index) + replacement + html.slice(tokens.lastIndex);
   }
   return html;
@@ -317,7 +317,7 @@ export default {
       let html = await assetResponse.text();
       html = html.replace('href="https://offroadkit.ir/"','href="https://offroadkit.ir/offroad/"');
       html = html.replace('content="https://offroadkit.ir/"','content="https://offroadkit.ir/offroad/"');
-      html = html.replace(/<meta name="enamad" content="[^"]*"\\s*\\/?\\s*>/i, '<meta name="enamad" content="9181562"/>');
+      html = html.replace(/<meta name="enamad" content="[^"]*"\s*\/?>/i, '<meta name="enamad" content="9181562"/>');
       html = replaceDivByClass(html, 'enamad-seal', TRUST_BLOCK);
       if (!html.includes('class="bitpay-footer-badge"')) {
         html = html.replace('© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.', '© ۱۴۰۴ آفرود کیت — تمامی حقوق محفوظ است.' + BITPAY_BADGE);
