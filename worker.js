@@ -304,7 +304,10 @@ export default {
     }
     if (pathname === '/homekit') return Response.redirect(url.origin + '/homekit/', 301);
     if (pathname === '/homekit/' || pathname === '/homekit/index.html') {
-      return new Response(HOMEKIT_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/homekit/index.html';
+      const response = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET', headers: request.headers }));
+      return withTorobCookie(response, url);
     }
     if (pathname === '/sitemap.xml') {
       return new Response(SITEMAP_XML, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-store' } });
