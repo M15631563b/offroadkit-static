@@ -124,7 +124,7 @@ async function handleOrderCreate(request, env) {
     province: String(customer.province || '').trim().slice(0, 100),
     city: String(customer.city || '').trim().slice(0, 100),
     address: String(customer.address || '').trim().slice(0, 1000),
-    postal: String(customer.postal || '').trim().slice(0, 20),
+    postal,
     shipping: String(customer.shipping || '').trim().slice(0, 80),
     car: String(customer.car || '').trim().slice(0, 160),
     notes: String(customer.notes || '').trim().slice(0, 1500),
