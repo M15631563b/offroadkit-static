@@ -15,5 +15,14 @@
       "database_name": "offroadkit-orders",
       "database_id": "6d8cd28e-0479-4307-ae70-93932b1efc90"
     }
-  ]
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "offroadkit-preview",
+        "database_id": "df725f10-2daf-47b5-996a-54b28d720788"
+      }
+    ]
+  }
 }
