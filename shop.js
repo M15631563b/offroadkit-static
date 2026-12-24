@@ -95,19 +95,19 @@
       '.okb{background:#fff;border:1px solid #d5dce2;border-radius:12px;padding:14px 16px;display:grid;gap:9px;box-shadow:0 2px 10px rgba(0,0,0,.05)}' +
       '.okb h3{font-size:20px;margin:0;color:#1a252f}' +
       '.okb .code{font-size:15px;color:#5d6d7e}' +
-      '.okb .pr{font-size:24px;font-weight:700;color:#c0392b}' +
+      '.okb .pr{font-size:24px;font-weight:700;color:#1F2937}' +
       '.okb .pr small{font-size:15px;font-weight:400;color:#5d6d7e;margin-inline-start:4px}' +
       '.okb p{font-size:16px;color:#4a5a69;margin:0}' +
       '.okb label{display:grid;gap:3px;font-size:15.5px;font-weight:700}' +
       '.okb select{font:inherit;width:100%;padding:10px 10px;border:1px solid #b9c3cc;border-radius:8px;background:#fff;color:#1a252f;font-size:16px}' +
-      '.okb button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:12px 16px;background:#e67e22;color:#fff;font-size:17px}' +
-      '.okb button:hover{background:#d35400}' +
+      '.okb button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:12px 16px;background:#C2410C;color:#fff;font-size:17px}' +
+      '.okb button:hover{background:#9A3412}' +
       '.okb select:focus-visible,.okb button:focus-visible,.okb a:focus-visible{outline:3px solid #f39c12;outline-offset:2px}' +
       '.okb .msg{min-height:24px;font-size:16px;color:#c0392b}' +
       '.okb .msg.ok{color:#1e8449}' +
       '.okb .msg a{color:#1e6fa8;font-weight:700}' +
       '.okb .tag{display:inline-block;font-size:15px;font-weight:700;border-radius:20px;padding:3px 12px;justify-self:start}' +
-      '.okb .tag.mk{background:#e8f1f8;color:#1e6fa8}.okb .tag.rd{background:#e6f4ea;color:#1e8449}.okb .tag.lw{background:#fdf0dc;color:#b9650a}.okb .tag.out{background:#fbe3e0;color:#c0392b}' +
+      '.okb .tag.mk{background:#e8f1f8;color:#1e6fa8}.okb .tag.rd{background:#e6f4ea;color:#1e8449}.okb .tag.lw{background:#fdf0dc;color:#b9650a}.okb .tag.out{background:#F3F4F6;color:#374151}' +
       '.okb .reqbox{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;background:#f6f8fa;border:1px solid #d5dce2;border-radius:8px;padding:9px 10px;cursor:pointer}' +
       '.okb .reqbox input{width:20px;height:20px;accent-color:#1e8449;margin:0}' +
       '.okb .reqbox.on{background:#e6f4ea;border-color:#1e8449;color:#1e8449}' +
@@ -167,7 +167,7 @@
     var b = el('div', 'okb');
     b.id = 'product-' + p.id;
     var st = p.stock, ready = typeof st === 'number', out = ready && st <= 0, low = ready && st > 0 && st <= LOW;
-    var tag = el('span', 'tag', out ? 'موجودی تمام شد' : low ? 'موجودی کم: فقط ' + fmt(st) + ' عدد آماده' : ready ? 'آماده تحویل (' + fmt(st) + ' عدد)' : 'ساخت سفارشی، ۲ تا ۶ هفته');
+    var tag = el('span', 'tag', out ? 'فعلاً ناموجود' : low ? 'موجودی کم: فقط ' + fmt(st) + ' عدد آماده' : ready ? 'آماده تحویل (' + fmt(st) + ' عدد)' : 'ساخت سفارشی، ۲ تا ۶ هفته');
     tag.className += out ? ' out' : low ? ' lw' : ready ? ' rd' : ' mk';
     b.appendChild(tag);
     b.appendChild(el('h3', null, p.name));
@@ -253,10 +253,10 @@
     if (revealStyled) return; revealStyled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.okb-add{background:#b71c1c !important;color:#fff !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(183,28,28,.45);transition:box-shadow .4s ease,transform .2s}' +
+      '.okb-add{background:#C2410C !important;color:#fff !important;font-weight:800;border:0;box-shadow:0 0 6px rgba(194,65,12,.35);transition:box-shadow .4s ease,transform .2s}' +
       '.okb-add:hover:not(:disabled){transform:translateY(-1px)}' +
-      '.okb-add.okb-glow{animation:okbGlow 1.6s ease-in-out infinite}' +
-      '@keyframes okbGlow{0%,100%{box-shadow:0 0 10px rgba(183,28,28,.6)}50%{box-shadow:0 0 26px rgba(183,28,28,1),0 0 44px rgba(183,28,28,.6)}}';
+      '.okb-add.okb-glow{box-shadow:0 0 0 3px rgba(194,65,12,.18)}' +
+      '';
     document.head.appendChild(s);
   }
   function armReveal(grid) {
@@ -281,12 +281,12 @@
   function cartStyleAndFloat() {
     var s = document.createElement('style');
     s.textContent =
-      'a[href="/cart.html"].okc-nav,.nav-menu a[href="/cart.html"]{background:#b71c1c !important;color:#fff !important;font-weight:800 !important;border-radius:8px}' +
-      '.okc{position:fixed;bottom:22px;left:22px;z-index:99999;background:#b71c1c;color:#fff !important;text-decoration:none;font:800 18px Vazirmatn,Tahoma,sans-serif;padding:14px 22px;border-radius:40px;box-shadow:0 6px 22px rgba(183,28,28,.55);display:flex;gap:8px;align-items:center}' +
-      '.okc:hover{background:#8e0000}.okc b{background:#fff;color:#b71c1c;border-radius:20px;padding:0 9px;font-size:16px;min-width:26px;text-align:center}';
+      'a[href="/cart.html"].okc-nav,.nav-menu a[href="/cart.html"]{background:#1D4ED8 !important;color:#fff !important;font-weight:800 !important;border-radius:8px}' +
+      '.okc-float{position:fixed;bottom:18px;left:18px;z-index:99999;background:#1D4ED8;color:#fff !important;text-decoration:none;font:800 16px Vazirmatn,Tahoma,sans-serif;padding:13px 20px;border-radius:40px;box-shadow:0 6px 18px rgba(29,78,216,.35);display:flex;gap:8px;align-items:center}' +
+      '.okc-float:hover{background:#1E40AF}.okc-float b{background:#fff;color:#1D4ED8;border-radius:20px;padding:0 9px;font-size:15px;min-width:26px;text-align:center}';
     document.head.appendChild(s);
-    if (/\/cart\.html$/.test(location.pathname)) return;
-    var a = document.createElement('a'); a.href = '/cart.html'; a.className = 'okc'; a.setAttribute('aria-label', 'سبد خرید');
+    if (/\/cart(\.html)?$/.test(location.pathname) || document.querySelector('.okc') || document.querySelector('script[src="/contact.js"]')) return;
+    var a = document.createElement('a'); a.href = '/cart.html'; a.className = 'okc-float'; a.setAttribute('aria-label', 'سبد خرید');
     a.appendChild(document.createTextNode('🛒 سبد خرید'));
     var b = document.createElement('b'); b.id = 'okc-n'; a.appendChild(b);
     document.body.appendChild(a);
