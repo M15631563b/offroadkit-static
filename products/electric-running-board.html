@@ -24,6 +24,17 @@ h2{font-size:25px;font-weight:900;margin:34px 0 10px}
 .story{border-inline-start:5px solid var(--acc)}
 ul{padding-inline-start:24px}
 li{margin:6px 0}
+
+/* بازطراحی: عنوان روی زمینهٔ ساده، قیمت یک‌بار، داستان خواناتر */
+main.wrap h1{background:transparent}
+.price{color:#1F2937;font-size:24px}
+.ptable{border-collapse:collapse;margin:14px 0 0;font-size:16px;min-width:260px}
+.ptable caption{text-align:right;font-weight:700;color:#4B5563;padding-bottom:6px}
+.ptable th,.ptable td{border:1px solid #E5E7EB;padding:6px 14px;text-align:right}
+.ptable th{background:#F3F4F6;color:#374151}
+.story{background:#FFFBF5;border-inline-start:5px solid #C2410C;font-size:17px;line-height:2.1}
+.story p{max-width:65ch}
+.story p:first-child:before{content:"«";font-size:28px;color:#C2410C;margin-inline-end:4px}
 </style>
 <script type="application/ld+json">
 {
@@ -50,12 +61,13 @@ li{margin:6px 0}
   }
 }
 </script>
+<link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body>
 <div class="top"><a href="/">آفرودکیت</a><a href="/#products">بازگشت به فروشگاه</a></div>
 <main class="wrap">
 <h1>رکاب اتومات برقی برای پیکاپ و شاسی‌بلند</h1>
-<div class="price">قیمت از ۲۵ میلیون تا ۲۵۵ میلیون تومان</div>
+<div class="price">شروع از ۲۵ میلیون تومان</div>
 <img class="hero" src="/images/electric-running-board-1.webp" alt="رکاب اتومات برقی نصب‌شده روی خودرو" onerror="this.style.display='none'">
 
 <div class="card">
@@ -63,8 +75,11 @@ li{margin:6px 0}
 <ul>
 <li>مناسب پیکاپ‌ها و شاسی‌بلندها (پاژن، روئینز، هایلوکس، پاترول، کالسکه‌ای و سایر خودروها)</li>
 <li>طراحی اختصاصی بر اساس خودروی شما</li>
-<li>قیمت: از ۲۵ تا ۲۵۵ میلیون تومان، بسته به خودرو و طرح</li>
 </ul>
+<table class="ptable"><caption>محدودهٔ قیمت (بسته به خودرو و طرح)</caption>
+<tr><th>کمترین</th><td>۲۵ میلیون تومان</td></tr>
+<tr><th>بیشترین</th><td>۲۵۵ میلیون تومان</td></tr>
+</table>
 </div>
 
 <h2 id="buy">استعلام قیمت و ثبت سفارش</h2>

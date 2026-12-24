@@ -9,7 +9,7 @@
            f([[cx + k, cy - r / 2], [cx + k, cy + r / 2], [cx, cy + r], [cx, cy]], c[1]) +
            f([[cx - k, cy - r / 2], [cx, cy], [cx, cy + r], [cx - k, cy + r / 2]], c[2]);
   }
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="104" height="120" viewBox="0 0 104 120" opacity="0.2">' +
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="104" height="120" viewBox="0 0 104 120" opacity="0.06">' +
     cube(26, 30, 26, ['#ffb74d', '#e67e22', '#f5a04a']) +
     cube(78, 90, 26, ['#64b5f6', '#1e6fa8', '#3a8fd4']) +
     cube(78, 30, 13, ['#f06292', '#c2185b', '#e0497f']) +
@@ -17,7 +17,7 @@
   var st = document.createElement('style');
   st.textContent =
     'body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") repeat}' +
-    '.nav-menu > li > a[href="/cart.html"]{background:#b71c1c !important;color:#fff !important;font-weight:800 !important}';
+    '.nav-menu > li > a[href="/cart.html"]{background:#1D4ED8 !important;color:#fff !important;font-weight:800 !important}';
   document.head.appendChild(st);
 
   // ===== ۲) فونت‌های ریز درشت‌تر می‌شوند =====

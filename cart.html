@@ -38,7 +38,14 @@ label{font-size:18px;font-weight:800;display:grid;gap:6px}
 .pol{text-align:center;margin-top:26px;font-size:17px}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f39c12;outline-offset:2px}
 .hp{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+
+.empty-state{text-align:center;padding:26px 10px}
+.empty-ico{font-size:52px;line-height:1;margin-bottom:6px;opacity:.75}
+.empty-state .empty{color:#1F2937;font-weight:800;font-size:21px;padding:6px 0 14px}
+.empty-go{display:inline-block;background:#C2410C;color:#fff !important;text-decoration:none;font-weight:800;font-size:17px;padding:12px 28px;border-radius:10px;min-height:48px}
+.empty-go:hover{background:#9A3412}
 </style>
+<link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body>
 <div class="top"><a href="/">آفرودکیت</a><a href="/">بازگشت به سایت</a></div>
@@ -91,9 +98,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var box = $('cart'); box.textContent = '';
     var cart = S.load(), ls = S.lines(cart), sum = 0;
     if(!ls.length){
-      box.appendChild(el('p','empty','سبد خرید خالی است.'));
-      var back = el('a',null,'رفتن به فروشگاه'); back.href = '/#products'; back.style.cssText = 'display:block;text-align:center;font-size:20px;font-weight:800';
-      box.appendChild(back);
+      var em = el('div','empty-state'); em.appendChild(el('div','empty-ico','🛒')); em.appendChild(el('p','empty','سبد شما خالی است'));
+      var back = el('a','empty-go','دیدن محصولات'); back.href = '/offroad/#products';
+      em.appendChild(back); box.appendChild(em);
       $('f-items').value=''; $('f-total').value='0'; $('confirmBtn').style.display='none'; $('reg').style.display='none'; return;
     }
     ls.forEach(function(l){

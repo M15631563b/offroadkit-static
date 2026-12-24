@@ -14,11 +14,13 @@
 *{box-sizing:border-box}
 :root{--violet:#a58ad9;--violet-line:#b8a5e5;--ink:#282a37;--muted:#777786}
 body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#e9eaf0;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.72;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='160' viewBox='0 0 190 160'%3E%3Cg fill='none' stroke='%23b39be8' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.82'%3E%3Cpath d='M18 28q8-12 16 0t16 0M125 22l8 8-8 8-8-8zM40 104c0-12 18-12 18 0v9H40zM143 100a12 12 0 1 0 24 0a12 12 0 1 0-24 0M15 140l10-10 10 10-10 10zM93 62q12-15 24 0t24 0M85 130h20m-10-10v20'/%3E%3Ccircle cx='78' cy='22' r='5'/%3E%3Cpath d='M165 38q-8 0-8 8t8 8q8 0 8-8t-8-8zM66 70l8 8-8 8-8-8z'/%3E%3C/g%3E%3C/svg%3E");background-size:190px 160px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='160' viewBox='0 0 190 160'%3E%3Cg fill='none' stroke='%23b39be8' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.82'%3E%3Cpath d='M18 28q8-12 16 0t16 0M125 22l8 8-8 8-8-8zM40 104c0-12 18-12 18 0v9H40zM143 100a12 12 0 1 0 24 0a12 12 0 1 0-24 0M15 140l10-10 10 10-10 10zM93 62q12-15 24 0t24 0M85 130h20m-10-10v20'/%3E%3Ccircle cx='78' cy='22' r='5'/%3E%3Cpath d='M165 38q-8 0-8 8t8 8q8 0 8-8t-8-8zM66 70l8 8-8 8-8-8z'/%3E%3C/g%3E%3C/svg%3E");background-size:190px 160px}
 .shell{position:relative;z-index:1;max-width:980px;margin:auto;padding:28px 20px 30px}
-.top{text-align:center}.seal{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e6e1ef;border-radius:15px;padding:8px 12px;min-height:86px;box-shadow:0 7px 22px #40345c12}
-.seal img{display:block;width:auto;height:74px;max-width:100%}
-h1{font-size:clamp(22px,3.8vw,32px);margin:14px 0 6px}.subtitle{font-size:13px;color:var(--muted);margin:0}
+.top{text-align:center}.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:#fff;border:1px solid #e6e1ef;border-radius:18px;box-shadow:0 7px 22px #40345c12}
+.brand-mark img{display:block;width:44px;height:44px;object-fit:contain}
+.seal{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e6e1ef;border-radius:12px;padding:6px 10px;min-height:76px;min-width:84px;margin-top:12px}
+.seal img{display:block;width:auto;height:64px;max-width:100%}
+h1{font-size:clamp(24px,3.8vw,34px);font-weight:800;margin:14px 0 6px}.subtitle{font-size:15px;color:#4B5563;margin:0}
 .branch-map{position:relative;max-width:790px;margin:18px auto 0;padding-top:34px}
 .branch-map:before{content:"";position:absolute;top:0;left:50%;height:28px;border-left:2px solid var(--violet-line);filter:drop-shadow(0 0 3px #a88bdb)}
 .branch-map:after{content:"";position:absolute;top:27px;left:25%;right:25%;border-top:2px solid var(--violet-line);filter:drop-shadow(0 0 3px #a88bdb)}
@@ -26,31 +28,31 @@ h1{font-size:clamp(22px,3.8vw,32px);margin:14px 0 6px}.subtitle{font-size:13px;c
 .branch{position:relative;text-align:center;min-width:0}
 .branch:before{content:"";position:absolute;top:-7px;left:50%;height:27px;border-left:2px solid var(--violet-line);filter:drop-shadow(0 0 3px #a88bdb)}
 .visual{display:block;position:relative;width:min(100%,310px);height:185px;margin:20px auto 9px;border:0;padding:0;background:transparent;cursor:pointer;overflow:hidden}
-.visual img{width:100%;height:100%;object-fit:cover;opacity:.78;filter:saturate(.78);-webkit-mask-image:radial-gradient(ellipse at center, #000 32%,#0009 57%,transparent 86%);mask-image:radial-gradient(ellipse at center, #000 32%,#0009 57%,transparent 86%);transition:transform .35s,opacity .35s}
+.visual img{width:100%;height:100%;object-fit:cover;opacity:.92;filter:saturate(.9);-webkit-mask-image:radial-gradient(ellipse at center, #000 32%,#0009 57%,transparent 86%);mask-image:radial-gradient(ellipse at center, #000 32%,#0009 57%,transparent 86%);transition:transform .35s,opacity .35s}
 .visual:hover img,.visual:focus-visible img{transform:scale(1.045);opacity:.95}
-.visual:after{content:"درباره من";position:absolute;bottom:15px;left:50%;transform:translateX(-50%);padding:7px 16px;border:1px solid #ffffff9c;border-radius:20px;color:#fff;background:#29263b82;backdrop-filter:blur(5px);font-size:12px;white-space:nowrap}
-.branch h2{font-size:22px;margin:3px 0 5px;letter-spacing:.2px}
-.tagline{font-size:12px;color:#696a78;margin:0 0 12px}
+.branch h2{font-size:24px;font-weight:800;margin:3px 0 5px;letter-spacing:.2px}
+.tagline{font-size:14px;color:#4B5563;margin:0 0 12px}
 details{max-width:330px;margin:0 auto 10px;text-align:right;background:#ffffffb8;border:1px solid #dcd6e9;border-radius:12px;overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:11px 14px;color:#6e5a9a;font-size:12px;font-weight:bold}
+summary{list-style:none;cursor:pointer;padding:12px 14px;color:#56418A;font-size:14px;font-weight:bold}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"＋";float:left;font-size:16px;line-height:12px}details[open] summary:after{content:"−"}
-.details-body{padding:0 14px 12px;color:#666675;font-size:12px;line-height:2}
-.enter{display:inline-block;text-decoration:none;padding:10px 22px;border-radius:10px;background:#3c4350;color:#fff;font-size:12px;font-weight:bold}
-.home .enter{background:#8872ba}.status{display:block;font-size:10px;color:#8872ba;margin-top:7px}
-.trust{margin:25px auto 0;text-align:center;border-top:1px solid #cbc5d8;padding-top:15px}.trust-label{font-size:11px;color:#777786;margin-bottom:9px}
-.trust-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.trust-links a{font-size:11px;color:#676477;text-decoration:none;background:#ffffffc9;border:1px solid #ddd8e8;border-radius:9px;padding:7px 13px}
-footer{text-align:center;color:#8b8995;font-size:10px;margin-top:18px}
+.details-body{padding:0 14px 12px;color:#4B5563;font-size:14px;line-height:2}
+.enter{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;padding:10px 24px;border-radius:10px;background:#1F2937;color:#fff;font-size:15px;font-weight:bold}
+.home .enter{background:#6B52A3}.home .enter:hover{background:#56418A}.off .enter:hover{background:#111827}.status{display:block;font-size:13px;color:#56418A;margin-top:8px}
+.trust{margin:25px auto 0;text-align:center;border-top:1px solid #cbc5d8;padding-top:15px}.trust-label{font-size:13px;color:#4B5563;margin-bottom:9px}
+.trust-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.trust-links a{font-size:13px;color:#374151;text-decoration:none;background:#ffffffc9;border:1px solid #ddd8e8;border-radius:9px;padding:7px 13px}
+footer{text-align:center;color:#6B7280;font-size:13px;margin-top:18px}
 dialog{border:1px solid #e2dced;border-radius:19px;padding:0;width:min(92vw,460px);color:var(--ink);box-shadow:0 20px 70px #17132655}
 dialog::backdrop{background:#17152377;backdrop-filter:blur(4px)}
-.about{padding:24px;text-align:center}.about h3{margin:0 0 10px;font-size:20px}.about p{font-size:13px;line-height:2;color:#666675;margin:0 0 17px}.about a{display:inline-block;background:#8872ba;color:#fff;text-decoration:none;padding:9px 18px;border-radius:9px;font-size:12px}.close{position:absolute;left:12px;top:10px;border:0;background:#f0edf5;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;color:#666}
-@media(max-width:620px){.shell{padding:19px 13px 24px}.seal img{height:67px}.branch-map{margin-top:16px;padding-top:29px}.branches{gap:8px}.branch-map:after{left:25%;right:25%}.visual{height:132px;margin-top:18px}.branch h2{font-size:18px}.tagline{font-size:10px;min-height:28px}.branch details{font-size:11px}.branch summary{padding:10px 8px;font-size:11px}.details-body{font-size:11px;padding:0 9px 10px}.enter{padding:9px 12px;font-size:10px}.status{font-size:9px}}
-@media(max-width:370px){.visual{height:112px}.branch h2{font-size:16px}}
+.about{padding:24px;text-align:center}.about h3{margin:0 0 10px;font-size:20px}.about p{font-size:15px;line-height:2;color:#4B5563;margin:0 0 17px}.about a{display:inline-block;background:#6B52A3;color:#fff;text-decoration:none;padding:11px 20px;border-radius:9px;font-size:15px}.close{position:absolute;left:12px;top:10px;border:0;background:#f0edf5;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;color:#666}
+@media(max-width:620px){.shell{padding:19px 13px 24px}.branch-map{margin-top:16px;padding-top:29px}.branches{gap:10px}.branch-map:after{left:25%;right:25%}.visual{height:140px;margin-top:18px}.branch h2{font-size:20px}.tagline{font-size:13px;min-height:40px}.branch details{font-size:13px}.branch summary{padding:11px 9px;font-size:13px}.details-body{font-size:13px;padding:0 9px 10px}.enter{padding:9px 12px;font-size:14px;width:100%}.status{font-size:13px}}
+@media(max-width:370px){.visual{height:118px}.branch h2{font-size:18px}.enter{font-size:13px}}
 </style>
+<link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body><main class="shell">
 <header class="top">
-<div class="seal"><a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=9181562&amp;Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9181562&amp;Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI" alt="نماد اعتماد الکترونیکی"></a></div>
+<div class="brand-mark"><img src="/logo-mark.png" alt="لوگوی مجموعه آفرودکیت و هوم‌کیت" width="44" height="44"></div>
 <h1>یک مجموعه، دو مسیر مستقل</h1><p class="subtitle">مسیر موردنظرت را انتخاب کن</p>
 </header>
 <section class="branch-map" aria-label="انتخاب مسیر فروشگاه"><div class="branches">
@@ -61,13 +63,13 @@ dialog::backdrop{background:#17152377;backdrop-filter:blur(4px)}
 <a class="enter" href="/offroad/">ورود مستقیم به آفرودکیت</a>
 </article>
 <article class="branch home">
-<button class="visual" type="button" data-about="homekit" aria-label="درباره من؛ هوم‌کیت"><img src="/images/ResizedImage_%DB%B2%DB%B0%DB%B2%DB%B6-%DB%B1%DB%B2-%DB%B2%DB%B2_%DB%B1%DB%B5-%DB%B0%DB%B1-%DB%B3%DB%B6_%DB%B5%DB%B1%DB%B9%DB%B3%5B1%5D.webp" alt="تصویر اکسسوری و محصول طراحی‌شده"></button>
+<button class="visual" type="button" data-about="homekit" aria-label="درباره من؛ هوم‌کیت"><img src="/homekit/keyholder-04-bmw-mpower.webp" alt="جاکلیدی دیواری هوم‌کیت با طرح عقب خودرو"></button>
 <h2>HomeKit</h2><p class="tagline">اکسسوری خانه و محل کار</p>
 <details><summary>معرفی هوم‌کیت</summary><div class="details-body">مجموعه‌ای برای اکسسوری‌های کاربردی خانه و محل کار، از جمله محصولات طراحی و ساخته‌شده با چاپ سه‌بعدی؛ فروشگاه در حال آماده‌سازی است.</div></details>
 <a class="enter" href="/homekit/">ورود به صفحه هوم‌کیت</a><span class="status">در حال آماده‌سازی</span>
 </article>
 </div></section>
-<section class="trust"><div class="trust-label">درگاه‌ها و خدمات پرداخت</div><div class="trust-links"><a href="https://torobpay.com/pay/22395969?order_journey_source=qr_code" target="_blank" rel="noopener noreferrer">ترب‌پی · پرداخت اقساطی</a><a href="https://bitpay.ir/certificate-225359-offroadkit.ir" target="_blank" rel="noopener noreferrer">گواهی بیت‌پی</a></div></section>
+<section class="trust"><div class="trust-label">درگاه‌ها و خدمات پرداخت</div><div class="trust-links"><a href="https://torobpay.com/pay/22395969?order_journey_source=qr_code" target="_blank" rel="noopener noreferrer">ترب‌پی · پرداخت اقساطی</a><a href="https://bitpay.ir/certificate-225359-offroadkit.ir" target="_blank" rel="noopener noreferrer">گواهی بیت‌پی</a></div><div class="seal"><a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=9181562&amp;Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9181562&amp;Code=Ny9A9tIDYLfzqHhxA0i7rMHcWHqbAhkI" alt="نماد اعتماد الکترونیکی"></a></div></section>
 <footer>صفحه رسمی انتخاب فروشگاه</footer>
 </main>
 <dialog id="about-dialog"><button class="close" type="button" aria-label="بستن" data-close>×</button><div class="about"><h3 id="about-title">درباره من</h3><p id="about-copy"></p><a id="about-link" href="/offroad/">ورود به فروشگاه</a></div></dialog>
