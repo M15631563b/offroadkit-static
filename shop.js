@@ -28,7 +28,7 @@
     { id: 'kit', stock: null, code: '6', name: 'کیت کامل بدنه با نصب و رنگ', price: 400000000, groups: ['pickup', 'station', 'other'],
       page: '/products/custom-body-kit.html',
       desc: 'شامل کل دماغهٔ جلو و عقب خودرو با رنگ کامل و نصب. برای تمام خودروها همین مبلغ و همین محصول (کد ۶).' },
-    { id: 'moto', stock: null, code: '7', name: 'موتور سفارشی (مینی موتور)', price: 230000000, groups: ['moto'],
+    { id: 'moto', stock: null, code: '7', name: 'مینی موتور سفارشی و ATV چهارچرخ', price: 230000000, groups: ['moto'],
       page: '/products/custom-motorcycle.html',
       desc: 'ساخته‌شده روی یک پلتفرم شرکتی که توسط تیم آفرودکیت ارتقا یافته؛ بدنه و طراحی اختصاصی.' },
     { id: 'abs-grille', stock: null, code: '8', name: 'جلوپنجره و گارد دست‌ساز ABS (طرح اختصاصی)', price: 43000000, groups: ['pickup', 'station', 'other'],
