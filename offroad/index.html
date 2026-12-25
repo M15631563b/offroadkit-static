@@ -995,7 +995,7 @@
             </article>
             <article class="product-card">
                 <div class="product-img tall home-kit-gallery" data-home-kit-gallery>
-                    <a href="/products/custom-body-kit.html" aria-label="مشاهده کیت بدنه سفارشی"><img src="/images/body-kit-white-jeep-1.webp" alt="خودروی سفید با کیت بدنهٔ سفارشی آفرودکیت" width="1448" height="1086" loading="lazy"></a>
+                    <a href="/products/custom-body-kit.html" aria-label="مشاهده کیت بدنه سفارشی"><img src="/images/body-kit-white-jeep-2.webp" alt="کیت کامل بدنه روی خودروی سفید با چراغ‌های روشن" width="1448" height="1086" loading="lazy"></a>
                     <button type="button" class="home-kit-prev" aria-label="تصویر قبلی">›</button>
                     <button type="button" class="home-kit-next" aria-label="تصویر بعدی">‹</button>
                 </div>
@@ -1370,7 +1370,17 @@
 <script src="/contact.js" defer></script>
 
 <script>
-(function(){var root=document.querySelector('[data-home-kit-gallery]');if(!root)return;var list=['/images/body-kit-white-jeep-1.webp','/images/body-kit-white-jeep-2.webp','/images/pajan-front-view.webp','/images/pajan-grille-installed.webp','/images/pajan-side-view.webp','/images/studio-kit-01.webp','/images/studio-kit-02.webp','/images/pajan-garage-front.webp','/images/pajan-outdoor-front.webp'];var img=root.querySelector('img'),n=0;function show(d){n=(n+d+list.length)%list.length;img.src=list[n];img.alt='نمونه نصب کیت بدنه سفارشی پاژن، تصویر '+(n+1)+' از '+list.length;}root.querySelector('.home-kit-prev').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(-1)});root.querySelector('.home-kit-next').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(1)});})();
+(function(){var root=document.querySelector('[data-home-kit-gallery]');if(!root)return;var list=[
+{src:'/images/body-kit-white-jeep-2.webp',alt:'کیت کامل بدنه روی خودروی سفید با چراغ‌های روشن'},
+{src:'/images/body-kit-white-jeep-1.webp',alt:'کیت کامل بدنه روی خودروی سفید با چراغ‌های خاموش'},
+{src:'/images/pajan-front-view.webp',alt:'نمای روبروی پاژن با کیت بدنه سفارشی'},
+{src:'/images/pajan-grille-installed.webp',alt:'نمای جلوپنجره و سپر نصب‌شده روی پاژن'},
+{src:'/images/pajan-side-view.webp',alt:'نمای جانبی پاژن با کیت بدنه سفارشی'},
+{src:'/images/studio-kit-01.webp',alt:'نمای روبروی کیت بدنه در استودیو'},
+{src:'/images/studio-kit-02.webp',alt:'نمای دیگری از کیت بدنه در استودیو'},
+{src:'/images/pajan-garage-front.webp',alt:'نمای روبروی پاژن با کیت بدنه در کارگاه'},
+{src:'/images/pajan-outdoor-front.webp',alt:'نمای روبروی پاژن با کیت بدنه در فضای باز'}
+];var img=root.querySelector('img'),n=0;function show(d){n=(n+d+list.length)%list.length;img.src=list[n].src;img.alt=list[n].alt;}root.querySelector('.home-kit-prev').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(-1)});root.querySelector('.home-kit-next').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(1)});})();
 </script>
 </body>
 </html>
