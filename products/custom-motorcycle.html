@@ -54,10 +54,14 @@ ol.steps li{counter-increment:s;background:var(--white);padding:18px;border-top:
 ol.steps li::before{content:counter(s,persian);display:block;font-size:1.6rem;font-weight:800;color:var(--mud);line-height:1.3}
 ol.steps b{display:block;margin-bottom:4px}
 ol.steps span{font-size:1rem;color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
-.gallery figure img{width:100%;border-radius:8px}
-.gallery figcaption{font-size:0.95rem;color:var(--muted);margin-top:6px}
-.gallery .wide{grid-column:1/-1}
+.gallery{max-width:760px;margin:24px auto 0}
+.gallery-stage{position:relative;aspect-ratio:4/3;max-height:520px;overflow:hidden;border-radius:10px;background:var(--white)}
+.gallery-stage img{width:100%;height:100%;object-fit:contain}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:#172022dd;color:#fff;font-size:26px;cursor:pointer}
+.gallery-arrow.prev{right:12px}
+.gallery-arrow.next{left:12px}
+.gallery-counter{position:absolute;top:12px;left:12px;background:#172022dd;color:#fff;border-radius:20px;padding:3px 10px;font-size:14px}
+.gallery-caption{text-align:center;font-size:0.95rem;color:var(--muted);margin-top:6px}
 details{background:var(--white);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:8px;color:var(--muted)}
@@ -70,7 +74,7 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
  .models div{border-inline-start:0;border-top:1px solid var(--line)}
  .models div:first-child{border-top:0}
  ol.steps{grid-template-columns:1fr 1fr}
- .gallery{grid-template-columns:1fr}
+ .gallery-stage{aspect-ratio:1/1}
  section{padding:40px 0}
 }
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
@@ -163,10 +167,14 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
 <section id="gallery" style="background:var(--white)">
  <div class="wrap">
   <h2>تصاویر موتور</h2>
-  <div class="gallery">
-   <figure class="wide"><img src="/images/moto-views-grid.webp" width="1195" height="896" loading="lazy" alt="موتور سفارشی آفرودکیت از زاویه‌های مختلف"><figcaption>نمای موتور از زاویه‌های مختلف</figcaption></figure>
-   <figure><img src="/images/moto-rear-view.webp" width="1195" height="896" loading="lazy" alt="نمای سه‌چهارم عقب موتور سفارشی با چرخ حلقه‌ای"><figcaption>نمای عقب موتور</figcaption></figure>
-   <figure><img src="/images/moto-rear-build.webp" width="1400" height="1410" loading="lazy" alt="موتور سفارشی در مرحلهٔ ساخت با بدنهٔ سبز و چرخ حلقه‌ای" style="aspect-ratio:4/3;object-fit:cover"><figcaption>موتور در مرحلهٔ ساخت</figcaption></figure>
+  <div class="gallery" data-gallery>
+   <div class="gallery-stage">
+    <img src="/images/moto-views-grid.webp" width="1195" height="896" loading="lazy" alt="موتور سفارشی آفرودکیت از زاویه‌های مختلف">
+    <span class="gallery-counter" aria-live="polite">۱ / ۳</span>
+    <button class="gallery-arrow prev" type="button" aria-label="تصویر قبلی">›</button>
+    <button class="gallery-arrow next" type="button" aria-label="تصویر بعدی">‹</button>
+   </div>
+   <p class="gallery-caption" aria-live="polite">نمای موتور از زاویه‌های مختلف</p>
   </div>
  </div>
 </section>
@@ -194,6 +202,21 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
  <div class="wrap">کارگاه رشت، جانبازان، جنب کاله | کارگاه لنگرود، کومله | کارگاه زنجان، کیلومتر ۱۵ جادهٔ زنجان به تبریز<br>دفتر: زنجان، خیابان سعدی، کوچه طهماسبی، پلاک ۳۴۵۴، واحد ۵ | info@offroadkit.ir</div>
 </footer>
 
+<script>
+(()=> {
+ const root=document.querySelector('[data-gallery]');if(!root)return;
+ const slides=[
+  {src:'/images/moto-views-grid.webp',alt:'موتور سفارشی آفرودکیت از زاویه‌های مختلف',caption:'نمای موتور از زاویه‌های مختلف'},
+  {src:'/images/moto-rear-view.webp',alt:'نمای سه‌چهارم عقب موتور سفارشی با چرخ حلقه‌ای',caption:'نمای عقب موتور'},
+  {src:'/images/moto-rear-build.webp',alt:'موتور سفارشی در مرحلهٔ ساخت با بدنهٔ سبز و چرخ حلقه‌ای',caption:'موتور در مرحلهٔ ساخت'}
+ ];
+ const img=root.querySelector('img'),counter=root.querySelector('.gallery-counter'),caption=root.querySelector('.gallery-caption'),stage=root.querySelector('.gallery-stage');let n=0,x=0;
+ function show(k){n=(k+slides.length)%slides.length;img.src=slides[n].src;img.alt=slides[n].alt;caption.textContent=slides[n].caption;counter.textContent=(n+1).toLocaleString('fa-IR')+' / '+slides.length.toLocaleString('fa-IR');}
+ root.querySelector('.prev').addEventListener('click',()=>show(n-1));root.querySelector('.next').addEventListener('click',()=>show(n+1));
+ stage.addEventListener('touchstart',e=>{if(e.touches.length)x=e.touches[0].clientX},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)show(n+(d<0?1:-1));},{passive:true});
+})();
+</script>
 <script src="/shop.js" defer></script>
 <script src="/feedback.js" defer></script>
 <script src="/contact.js" defer></script>
