@@ -304,6 +304,7 @@ export default {
     }
     if (pathname === '/index.html') return Response.redirect(url.origin + '/offroad/', 301);
     if (pathname === '/offroad') return Response.redirect(url.origin + '/offroad/', 301);
+    if (pathname === '/images/custom-motorcycle.html') return Response.redirect(url.origin + '/products/custom-motorcycle.html', 301);
     if (pathname === '/offroad/' || pathname === '/offroad/index.html') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/offroad/index.html';
