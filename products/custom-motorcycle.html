@@ -33,7 +33,6 @@ header.top a{color:#fff;text-decoration:none;font-weight:700}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
 .hero h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.35;font-weight:800;margin-bottom:16px}
 .hero p{max-width:34em;color:#d6e6e5;margin-bottom:24px}
-.hero img{border-radius:14px 14px 0 0;max-height:520px;width:100%;object-fit:cover;object-position:center top}
 .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--mud);color:#fff;margin-inline-end:10px;margin-bottom:10px}
 .btn.alt{background:transparent;border:2px solid #fff}
 section{padding:56px 0}
@@ -54,14 +53,15 @@ ol.steps li{counter-increment:s;background:var(--white);padding:18px;border-top:
 ol.steps li::before{content:counter(s,persian);display:block;font-size:1.6rem;font-weight:800;color:var(--mud);line-height:1.3}
 ol.steps b{display:block;margin-bottom:4px}
 ol.steps span{font-size:1rem;color:var(--muted)}
-.gallery{max-width:760px;margin:24px auto 0}
-.gallery-stage{position:relative;aspect-ratio:4/3;max-height:520px;overflow:hidden;border-radius:10px;background:var(--white)}
+.gallery{width:100%;max-width:760px;margin:0 auto;padding:0}
+.gallery-stage{position:relative;aspect-ratio:4/3;max-height:520px;overflow:hidden;border-radius:14px 14px 0 0;background:var(--white)}
 .gallery-stage img{width:100%;height:100%;object-fit:contain}
 .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:#172022dd;color:#fff;font-size:26px;cursor:pointer}
 .gallery-arrow.prev{right:12px}
 .gallery-arrow.next{left:12px}
 .gallery-counter{position:absolute;top:12px;left:12px;background:#172022dd;color:#fff;border-radius:20px;padding:3px 10px;font-size:14px}
 .gallery-caption{text-align:center;font-size:0.95rem;color:var(--muted);margin-top:6px}
+.gallery-hint{text-align:center;color:#d6e6e5;font-size:0.85rem;margin:0 0 8px}
 details{background:var(--white);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:8px;color:var(--muted)}
@@ -75,6 +75,7 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
  .models div:first-child{border-top:0}
  ol.steps{grid-template-columns:1fr 1fr}
  .gallery-stage{aspect-ratio:1/1}
+ .hero .gallery{order:-1}
  section{padding:40px 0}
 }
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
@@ -149,8 +150,17 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
    <p>سفارش ساخت مینی موتور، مینی موتور آفرود، موتور چهارچرخ، ATV و ای تی وی سفارشی؛ پایهٔ محصول پلتفرم شرکتی است و بدنه، ظاهر، فرمان و جزئیات آن توسط تیم آفرودکیت ارتقا و شخصی‌سازی می‌شود.</p>
    <a class="btn" href="https://wa.me/989117421218">مشاوره در واتساپ</a>
    <a class="btn alt" href="#gallery">دیدن تصاویر</a>
+   <p class="gallery-hint">برای ورق‌زدن تصاویر، فلش‌ها را بزنید یا تصویر را به چپ و راست بکشید.</p>
   </div>
-  <img src="/images/moto-side-view.webp" width="1195" height="896" alt="نمای کناری موتور سفارشی آفرودکیت با باک سبز، چرخ حلقه‌ای و بدنهٔ مشکی">
+  <section class="gallery hero-gallery" id="gallery" aria-label="تصاویر موتور" data-gallery>
+   <div class="gallery-stage">
+    <img src="/images/moto-side-view.webp" width="1195" height="896" alt="نمای کناری موتور سفارشی آفرودکیت با باک سبز، چرخ حلقه‌ای و بدنهٔ مشکی">
+    <span class="gallery-counter" aria-live="polite">۱ / ۳</span>
+    <button class="gallery-arrow prev" type="button" aria-label="تصویر قبلی">›</button>
+    <button class="gallery-arrow next" type="button" aria-label="تصویر بعدی">‹</button>
+   </div>
+   <p class="gallery-caption" aria-live="polite">نمای کناری موتور</p>
+  </section>
  </div>
 </div>
 
@@ -161,21 +171,6 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
   <h2>مینی موتور سفارشی و مینی موتور چهارچرخ آفرود</h2>
   <p class="lead">برای کاربران جستجوی مینی موتور، مینی موتور چهارچرخ، ATV، ای تی وی، موتور چهارچرخ و موتور آفرود؛ این پروژه با ساخت بدنه اختصاصی، شخصی‌سازی ظاهر و ارتقای اجزا روی پلتفرم شرکتی اجرا شده است. نوع نهایی، ابعاد، پایداری و مناسب‌بودن هر سفارش باید پیش از ساخت بررسی شود.</p>
   <div class="note" id="buy" data-okbuy="moto"><b>۲۳۰٬۰۰۰٬۰۰۰ تومان</b> (کد ۷، مینی موتور سفارشی). برای خرید جاوااسکریپت را فعال کنید یا <a href="/cart.html">به صفحهٔ سبد خرید بروید</a>.</div>
- </div>
-</section>
-
-<section id="gallery" style="background:var(--white)">
- <div class="wrap">
-  <h2>تصاویر موتور</h2>
-  <div class="gallery" data-gallery>
-   <div class="gallery-stage">
-    <img src="/images/moto-views-grid.webp" width="1195" height="896" loading="lazy" alt="موتور سفارشی آفرودکیت از زاویه‌های مختلف">
-    <span class="gallery-counter" aria-live="polite">۱ / ۳</span>
-    <button class="gallery-arrow prev" type="button" aria-label="تصویر قبلی">›</button>
-    <button class="gallery-arrow next" type="button" aria-label="تصویر بعدی">‹</button>
-   </div>
-   <p class="gallery-caption" aria-live="polite">نمای موتور از زاویه‌های مختلف</p>
-  </div>
  </div>
 </section>
 
@@ -206,7 +201,7 @@ footer{background:#0f1617;color:#9fb0b1;padding:22px 0;font-size:0.97rem;text-al
 (()=> {
  const root=document.querySelector('[data-gallery]');if(!root)return;
  const slides=[
-  {src:'/images/moto-views-grid.webp',alt:'موتور سفارشی آفرودکیت از زاویه‌های مختلف',caption:'نمای موتور از زاویه‌های مختلف'},
+  {src:'/images/moto-side-view.webp',alt:'نمای کناری موتور سفارشی آفرودکیت با باک سبز، چرخ حلقه‌ای و بدنهٔ مشکی',caption:'نمای کناری موتور'},
   {src:'/images/moto-rear-view.webp',alt:'نمای سه‌چهارم عقب موتور سفارشی با چرخ حلقه‌ای',caption:'نمای عقب موتور'},
   {src:'/images/moto-rear-build.webp',alt:'موتور سفارشی در مرحلهٔ ساخت با بدنهٔ سبز و چرخ حلقه‌ای',caption:'موتور در مرحلهٔ ساخت'}
  ];
