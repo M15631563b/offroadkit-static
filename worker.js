@@ -272,7 +272,7 @@ const TRUST_BLOCK = "<div class=\"enamad-seal\" style=\"margin:14px 0 0;text-ali
 const BUSINESS_LICENSE_BADGE = '<span style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:112px;height:76px;background:#fff;padding:4px;border-radius:8px;line-height:0;overflow:hidden"><a href="/images/javaz_kasb.webp" aria-label="مشاهده تصویر پروانه کسب"><img src="/images/javaz_kasb.webp" alt="پروانه کسب صافکاری و گلگیرسازی در لنگرود" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain"></a></span>';
 const TRUST_BLOCK_WITH_LICENSE = TRUST_BLOCK.replace(
   '</div>\n                <a href="https://torobpay.com',
-  BUSINESS_LICENSE_BADGE + '</div>\n                <a href="https://torobpay.com'
+  '</div>\n                ' + BUSINESS_LICENSE_BADGE + '\n                <a href="https://torobpay.com'
 );
 
 function replaceDivByClass(html, className, replacement) {
