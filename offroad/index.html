@@ -853,10 +853,12 @@
 .product-actions .btn-desc{background:#3498db;color:#fff;border-radius:8px;padding:9px 14px;text-align:center;font-weight:700}
 @media(max-width:600px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-img.tall{height:190px;padding:5px}.product-info h3{font-size:14px}.product-status{font-size:11px;padding:3px 8px}.product-actions .btn-desc{font-size:13px;padding:8px 6px}}
 
-.home-kit-gallery{position:relative}
-.home-kit-gallery>a{display:block;width:100%;height:100%}
+.home-kit-gallery,.home-moto-gallery{position:relative}
+.home-kit-gallery>a,.home-moto-gallery>a{display:block;width:100%;height:100%}
 .home-kit-gallery .home-kit-prev,.home-kit-gallery .home-kit-next{position:absolute;bottom:8px;width:30px;height:30px;border:0;border-radius:50%;background:#3498db;color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:5;box-shadow:0 2px 6px #0003}
 .home-kit-gallery .home-kit-prev{right:8px}.home-kit-gallery .home-kit-next{left:8px}
+.home-moto-gallery .home-moto-prev,.home-moto-gallery .home-moto-next{position:absolute;bottom:8px;width:30px;height:30px;border:0;border-radius:50%;background:#3498db;color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:5;box-shadow:0 2px 6px #0003}
+.home-moto-gallery .home-moto-prev{right:8px}.home-moto-gallery .home-moto-next{left:8px}
 
 /* ===== بازطراحی ۱۴۰۵/۱۰: سلسله‌مراتب، رنگ و خوانایی ===== */
 .btn-primary{background:var(--ok-action)}.btn-primary:hover{background:var(--ok-action-hover)}
@@ -872,6 +874,7 @@
 .product-img.tall{height:auto;aspect-ratio:4/3;background:#F3F4F6;padding:0}
 .product-img.tall img{object-fit:cover}
 .home-kit-gallery .home-kit-prev,.home-kit-gallery .home-kit-next{background:var(--ok-ink);width:36px;height:36px}
+.home-moto-gallery .home-moto-prev,.home-moto-gallery .home-moto-next{background:var(--ok-ink);width:36px;height:36px}
 .product-info h3{color:var(--ok-ink)}
 .product-price{display:block;color:var(--ok-ink);font-size:15px;font-weight:800;line-height:1.8;margin:4px 0 8px}
 .product-actions .btn-desc{background:var(--ok-success) !important;border-radius:8px}
@@ -1003,7 +1006,11 @@
                 <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/custom-body-kit.html">مشاهده محصول و تصاویر</a></div>
             </article>
             <article class="product-card">
-                <a href="/products/custom-motorcycle.html" class="product-img tall"><img src="/images/moto-side-view.webp" alt="موتور سفارشی آفرودکیت" width="1195" height="896" loading="lazy"></a>
+                <div class="product-img tall home-moto-gallery" data-home-moto-gallery>
+                    <a href="/products/custom-motorcycle.html" aria-label="مشاهده موتور سفارشی"><img src="/images/moto-side-view.webp" alt="نمای کناری موتور سفارشی آفرودکیت" width="1195" height="896" loading="lazy"></a>
+                    <button type="button" class="home-moto-prev" aria-label="تصویر قبلی">›</button>
+                    <button type="button" class="home-moto-next" aria-label="تصویر بعدی">‹</button>
+                </div>
                 <div class="product-info"><h3>مینی موتور سفارشی و ATV چهارچرخ</h3><span class="product-status warranty">ساخت اختصاصی آفرودکیت</span><span class="product-price">۲۳۰٬۰۰۰٬۰۰۰ تومان</span></div>
                 <div class="product-actions"><a class="btn-desc" style="flex-basis:100%" href="/products/custom-motorcycle.html">مشاهده محصول</a></div>
             </article>
@@ -1382,6 +1389,13 @@
 {src:'/images/pajan-garage-front.webp',alt:'نمای روبروی پاژن با کیت بدنه در کارگاه'},
 {src:'/images/pajan-outdoor-front.webp',alt:'نمای روبروی پاژن با کیت بدنه در فضای باز'}
 ];var img=root.querySelector('img'),n=0;function show(d){n=(n+d+list.length)%list.length;img.src=list[n].src;img.alt=list[n].alt;}root.querySelector('.home-kit-prev').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(-1)});root.querySelector('.home-kit-next').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(1)});})();
+</script>
+<script>
+(function(){var root=document.querySelector('[data-home-moto-gallery]');if(!root)return;var list=[
+{src:'/images/moto-side-view.webp',alt:'نمای کناری موتور سفارشی آفرودکیت'},
+{src:'/images/moto-rear-view.webp',alt:'نمای سه‌چهارم عقب موتور سفارشی'},
+{src:'/images/moto-rear-build.webp',alt:'موتور سفارشی در مرحلهٔ ساخت'}
+];var img=root.querySelector('img'),n=0;function show(d){n=(n+d+list.length)%list.length;img.src=list[n].src;img.alt=list[n].alt;}root.querySelector('.home-moto-prev').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(-1)});root.querySelector('.home-moto-next').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();show(1)});})();
 </script>
 </body>
 </html>
