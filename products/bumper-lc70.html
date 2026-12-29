@@ -1,0 +1,22 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سپر جلو آفرودی تویوتا لندکروزر سری ۷۰ | آفرودکیت</title><meta name="description" content="خرید سپر جلو آفرودی تویوتا لندکروزر سری ۷۰ از ABS فشرده منعطف، سفید و مشکی">
+<link rel="canonical" href="https://offroadkit.ir/products/bumper-lc70.html">
+<style>*{box-sizing:border-box}body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:640px;margin:auto;padding:16px;font-size:18px;line-height:2;color:#1a252f}img{width:100%;border-radius:12px}table{width:100%;border-collapse:collapse}td{border:1px solid #ddd;padding:8px}input,button{width:100%;font:inherit;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #bbb}button{background:#b71c1c;color:#fff;font-weight:700}button:disabled{background:#999}.n{background:#fff4d6;padding:10px;border-radius:10px}</style></head><body>
+<a href="/offroad/">بازگشت به آفرودکیت</a><h1>سپر جلو آفرودی تویوتا لندکروزر سری ۷۰</h1>
+<img src="/images/bumper-lc70.webp" alt="سپر آفرودی تویوتا لندکروزر سری ۷۰">
+<p class="n">تصویر با هوش مصنوعی ساخته شده، برای تجسم بهتر سپر آفرودی روی خودروی شخصی شما.</p>
+<!--S--><table><tr><td>جنس</td><td>ABS فشرده منعطف</td></tr><tr><td>قیمت نقدی</td><td><b>۴۶٬۷۰۰٬۰۰۰ تومان</b></td></tr><tr><td>زمان آماده‌سازی</td><td>یک هفته</td></tr></table>
+<form id="f"><label>رنگ<select name="c" required style="width:100%;font:inherit"><option value="">انتخاب کنید</option><option>سفید</option><option>مشکی</option><option value="x" disabled>رنگ‌های دیگر (ناموجود)</option></select></label>
+<label>خودرو<select style="width:100%;font:inherit"><option>تویوتا لندکروزر سری ۷۰</option></select></label>
+<label>تعداد<select name="q" style="width:100%;font:inherit"><option>1</option><option>2</option><option>3</option></select></label>
+<p id="m" role="status"></p>
+<input name="name" placeholder="نام و نام خانوادگی" required><input name="phone" inputmode="tel" placeholder="موبایل (۰۹...)" required><input name="address" placeholder="شهر و نشانی" required>
+<button>ثبت سفارش و پرداخت نقدی</button></form><!--/S-->
+<script>
+var f=document.getElementById('f'),m=document.getElementById('m'),b=f.querySelector('button');
+f.onsubmit=async function(e){e.preventDefault();b.disabled=true;var d=new FormData(f);
+var phone=d.get('phone').replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)});
+try{var r=await fetch('/order-create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:[{id:'bumper-lc70',q:+d.get('q'),color:d.get('c'),veh:'تویوتا لندکروزر سری ۷۰'}],customer:{name:d.get('name'),phone:phone,address:d.get('address')}})});
+var j=await r.json();if(!j.success)throw 0;location.href='/pay?order_id='+j.order_id}
+catch(x){m.textContent='ثبت نشد. شماره موبایل را بررسی و دوباره تلاش کنید.';b.disabled=false}};
+</script></body></html>
