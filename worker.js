@@ -10,6 +10,11 @@ const PRICES = {
   kit: 400000000,
   moto: 230000000,
   'abs-grille': 43000000,
+  'bumper-lc70': 46700000,
+  'bumper-amico': 46700000,
+  'bumper-foton': 46700000,
+  'bumper-patrol': 46700000,
+  'bumper-saranza': 46700000,
 };
 
 const BITPAY = 'https://bitpay.ir/payment';
@@ -46,6 +51,11 @@ const PRODUCT_PATHS = {
   kit: '/products/custom-body-kit.html',
   moto: '/products/custom-motorcycle.html',
   'abs-grille': '/products/abs-grille-guard.html',
+  'bumper-lc70': '/products/bumper-lc70.html',
+  'bumper-amico': '/products/bumper-amico.html',
+  'bumper-foton': '/products/bumper-foton.html',
+  'bumper-patrol': '/products/bumper-patrol.html',
+  'bumper-saranza': '/products/bumper-saranza.html',
 };
 
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
@@ -109,6 +119,9 @@ async function handleOrderCreate(request, env) {
       return json({ success: false, error: 'invalid_item' }, 400);
     }
     const price = PRICES[id];
+    if (/^bumper-(lc70|amico|foton|patrol|saranza)$/.test(id) && !['سفید', 'مشکی'].includes(item.color)) {
+      return json({ success: false, error: 'color_unavailable' }, 400);
+    }
     orderValue += price * qty;
     products.push({ product_url: 'https://offroadkit.ir' + PRODUCT_PATHS[id], product_price: price, quantity: qty });
     normalizedItems.push({ id, quantity: qty, color: String(item.color || '').slice(0, 80), vehicle: String(item.veh || '').slice(0, 120), note: String(item.note || '').slice(0, 1000), request: !!item.req });
